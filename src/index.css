@@ -1,0 +1,4308 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Geist:wght@300;400;500;600;700&family=Rajdhani:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  --font-jakarta: "Plus Jakarta Sans", sans-serif;
+  --font-geist: "Geist", sans-serif;
+
+  --color-primary-50: var(--tc-50);
+  --color-primary-100: var(--tc-100);
+  --color-primary-200: var(--tc-200);
+  --color-primary-300: var(--tc-300);
+  --color-primary-400: var(--tc-400);
+  --color-primary-500: var(--tc-500);
+  --color-primary-600: var(--tc-600);
+  --color-primary-700: var(--tc-700);
+  --color-primary-800: var(--tc-800);
+  --color-primary-900: var(--tc-900);
+  --color-primary-950: var(--tc-950);
+
+  --color-secondary-50: var(--sc-50);
+  --color-secondary-100: var(--sc-100);
+  --color-secondary-200: var(--sc-200);
+  --color-secondary-300: var(--sc-300);
+  --color-secondary-400: var(--sc-400);
+  --color-secondary-500: var(--sc-500);
+  --color-secondary-600: var(--sc-600);
+  --color-secondary-700: var(--sc-700);
+  --color-secondary-800: var(--sc-800);
+  --color-secondary-900: var(--sc-900);
+  --color-secondary-950: var(--sc-950);
+}
+
+:root {
+  /* Default to Indigo */
+  --tc-50: #eef2ff;
+  --tc-100: #e0e7ff;
+  --tc-200: #c7d2fe;
+  --tc-300: #a5b4fc;
+  --tc-400: #818cf8;
+  --tc-500: #6366f1;
+  --tc-600: #4f46e5;
+  --tc-700: #4338ca;
+  --tc-800: #3730a3;
+  --tc-900: #312e81;
+  --tc-950: #1e1b4b;
+  --color-primary-500-rgb: 99, 102, 241;
+
+  /* Default secondary to Purple */
+  --sc-50: #faf5ff;
+  --sc-100: #f3e8ff;
+  --sc-200: #e9d5ff;
+  --sc-300: #d8b4fe;
+  --sc-400: #c084fc;
+  --sc-500: #a855f7;
+  --sc-600: #9333ea;
+  --sc-700: #7e22ce;
+  --sc-800: #6b21a8;
+  --sc-900: #581c87;
+  --sc-950: #3b0764;
+}
+
+/* Theme Red */
+:root[data-accent="red"] {
+  --tc-50: #fef2f2;
+  --tc-100: #fee2e2;
+  --tc-200: #fecaca;
+  --tc-300: #fca5a5;
+  --tc-400: #f87171;
+  --tc-500: #ef4444;
+  --tc-600: #dc2626;
+  --tc-700: #b91c1c;
+  --tc-800: #991b1b;
+  --tc-900: #7f1d1d;
+  --tc-950: #450a0a;
+  --color-primary-500-rgb: 239, 68, 68;
+
+  --sc-50: #fff1f2;
+  --sc-100: #ffe4e6;
+  --sc-200: #fecdd3;
+  --sc-300: #fda4af;
+  --sc-400: #fb7185;
+  --sc-500: #f43f5e;
+  --sc-600: #e11d48;
+  --sc-700: #be123c;
+  --sc-800: #9f1239;
+  --sc-900: #881337;
+  --sc-950: #4c0519;
+}
+
+/* Theme Orange */
+:root[data-accent="orange"] {
+  --tc-50: #fff7ed;
+  --tc-100: #ffedd5;
+  --tc-200: #fed7aa;
+  --tc-300: #fdba74;
+  --tc-400: #fb923c;
+  --tc-500: #f97316;
+  --tc-600: #ea580c;
+  --tc-700: #c2410c;
+  --tc-800: #9a3412;
+  --tc-900: #7c2d12;
+  --tc-950: #431407;
+  --color-primary-500-rgb: 249, 115, 22;
+
+  --sc-50: #fffbeb;
+  --sc-100: #fef3c7;
+  --sc-200: #fde68a;
+  --sc-300: #fcd34d;
+  --sc-400: #fbbf24;
+  --sc-500: #f59e0b;
+  --sc-600: #d97706;
+  --sc-700: #b45309;
+  --sc-800: #92400e;
+  --sc-900: #78350f;
+  --sc-950: #451a03;
+}
+
+/* Theme Emerald */
+:root[data-accent="emerald"] {
+  --tc-50: #ecfdf5;
+  --tc-100: #d1fae5;
+  --tc-200: #a7f3d0;
+  --tc-300: #6ee7b7;
+  --tc-400: #34d399;
+  --tc-500: #10b981;
+  --tc-600: #059669;
+  --tc-700: #047857;
+  --tc-800: #065f46;
+  --tc-900: #064e3b;
+  --tc-950: #022c22;
+  --color-primary-500-rgb: 16, 185, 129;
+
+  --sc-50: #f0fdf4;
+  --sc-100: #dcfce7;
+  --sc-200: #bbf7d0;
+  --sc-300: #86efac;
+  --sc-400: #4ade80;
+  --sc-500: #22c55e;
+  --sc-600: #16a34a;
+  --sc-700: #15803d;
+  --sc-800: #166534;
+  --sc-900: #14532d;
+  --sc-950: #052e16;
+}
+
+/* Theme Teal */
+:root[data-accent="teal"] {
+  --tc-50: #f0fdfa;
+  --tc-100: #ccfbf1;
+  --tc-200: #99f6e4;
+  --tc-300: #5eead4;
+  --tc-400: #2dd4bf;
+  --tc-500: #14b8a6;
+  --tc-600: #0d9488;
+  --tc-700: #0f766e;
+  --tc-800: #115e59;
+  --tc-900: #134e4a;
+  --tc-950: #042f2e;
+  --color-primary-500-rgb: 20, 184, 166;
+
+  --sc-50: #ecfeff;
+  --sc-100: #cffafe;
+  --sc-200: #a5f3fc;
+  --sc-300: #67e8f9;
+  --sc-400: #22d3ee;
+  --sc-500: #06b6d4;
+  --sc-600: #0891b2;
+  --sc-700: #0e7490;
+  --sc-800: #155e75;
+  --sc-900: #164e63;
+  --sc-950: #083344;
+}
+
+/* Theme Cyan */
+:root[data-accent="cyan"] {
+  --tc-50: #ecfeff;
+  --tc-100: #cffafe;
+  --tc-200: #a5f3fc;
+  --tc-300: #67e8f9;
+  --tc-400: #22d3ee;
+  --tc-500: #06b6d4;
+  --tc-600: #0891b2;
+  --tc-700: #0e7490;
+  --tc-800: #155e75;
+  --tc-900: #164e63;
+  --tc-950: #083344;
+  --color-primary-500-rgb: 6, 182, 212;
+
+  --sc-50: #f0f9ff;
+  --sc-100: #e0f2fe;
+  --sc-200: #bae6fd;
+  --sc-300: #7dd3fc;
+  --sc-400: #38bdf8;
+  --sc-500: #0ea5e9;
+  --sc-600: #0284c7;
+  --sc-700: #0369a1;
+  --sc-800: #075985;
+  --sc-900: #0c4a6e;
+  --sc-950: #082f49;
+}
+
+/* Theme Blue */
+:root[data-accent="blue"] {
+  --tc-50: #eff6ff;
+  --tc-100: #dbeafe;
+  --tc-200: #bfdbfe;
+  --tc-300: #93c5fd;
+  --tc-400: #60a5fa;
+  --tc-500: #3b82f6;
+  --tc-600: #2563eb;
+  --tc-700: #1d4ed8;
+  --tc-800: #1e40af;
+  --tc-900: #1e3a8a;
+  --tc-950: #172554;
+  --color-primary-500-rgb: 59, 130, 246;
+
+  --sc-50: #eef2ff;
+  --sc-100: #e0e7ff;
+  --sc-200: #c7d2fe;
+  --sc-300: #a5b4fc;
+  --sc-400: #818cf8;
+  --sc-500: #6366f1;
+  --sc-600: #4f46e5;
+  --sc-700: #4338ca;
+  --sc-800: #3730a3;
+  --sc-900: #312e81;
+  --sc-950: #1e1b4b;
+}
+
+/* Theme Violet */
+:root[data-accent="violet"] {
+  --tc-50: #f5f3ff;
+  --tc-100: #ede9fe;
+  --tc-200: #ddd6fe;
+  --tc-300: #c4b5fd;
+  --tc-400: #a78bfa;
+  --tc-500: #8b5cf6;
+  --tc-600: #7c3aed;
+  --tc-700: #6d28d9;
+  --tc-800: #5b21b6;
+  --tc-900: #4c1d95;
+  --tc-950: #2e1065;
+  --color-primary-500-rgb: 139, 92, 246;
+
+  --sc-50: #faf5ff;
+  --sc-100: #f3e8ff;
+  --sc-200: #e9d5ff;
+  --sc-300: #d8b4fe;
+  --sc-400: #c084fc;
+  --sc-500: #a855f7;
+  --sc-600: #9333ea;
+  --sc-700: #7e22ce;
+  --sc-800: #6b21a8;
+  --sc-900: #581c87;
+  --sc-950: #3b0764;
+}
+
+/* Theme Fuchsia */
+:root[data-accent="fuchsia"] {
+  --tc-50: #fdf4ff;
+  --tc-100: #fae8ff;
+  --tc-200: #f5d0fe;
+  --tc-300: #f0abfc;
+  --tc-400: #e879f9;
+  --tc-500: #d946ef;
+  --tc-600: #c026d3;
+  --tc-700: #a21caf;
+  --tc-800: #86198f;
+  --tc-900: #701a75;
+  --tc-950: #4a044e;
+  --color-primary-500-rgb: 217, 70, 239;
+
+  --sc-50: #fff1f2;
+  --sc-100: #ffe4e6;
+  --sc-200: #fecdd3;
+  --sc-300: #fda4af;
+  --sc-400: #fb7185;
+  --sc-500: #f43f5e;
+  --sc-600: #e11d48;
+  --sc-700: #be123c;
+  --sc-800: #9f1239;
+  --sc-900: #881337;
+  --sc-950: #4c0519;
+}
+
+/* Theme Pink */
+:root[data-accent="pink"] {
+  --tc-50: #fdf2f8;
+  --tc-100: #fce7f3;
+  --tc-200: #fbcfe8;
+  --tc-300: #f9a8d4;
+  --tc-400: #f472b6;
+  --tc-500: #ec4899;
+  --tc-600: #db2777;
+  --tc-700: #be185d;
+  --tc-800: #9d174d;
+  --tc-900: #831843;
+  --tc-950: #500724;
+  --color-primary-500-rgb: 236, 72, 153;
+
+  --sc-50: #fdf4ff;
+  --sc-100: #fae8ff;
+  --sc-200: #f5d0fe;
+  --sc-300: #f0abfc;
+  --sc-400: #e879f9;
+  --sc-500: #d946ef;
+  --sc-600: #c026d3;
+  --sc-700: #a21caf;
+  --sc-800: #86198f;
+  --sc-900: #701a75;
+  --sc-950: #4a044e;
+}
+
+/* Theme Rose */
+:root[data-accent="rose"] {
+  --tc-50: #fff1f2;
+  --tc-100: #ffe4e6;
+  --tc-200: #fecdd3;
+  --tc-300: #fda4af;
+  --tc-400: #fb7185;
+  --tc-500: #f43f5e;
+  --tc-600: #e11d48;
+  --tc-700: #be123c;
+  --tc-800: #9f1239;
+  --tc-900: #881337;
+  --tc-950: #4c0519;
+  --color-primary-500-rgb: 244, 63, 94;
+
+  --sc-50: #fef2f2;
+  --sc-100: #fee2e2;
+  --sc-200: #fecaca;
+  --sc-300: #fca5a5;
+  --sc-400: #f87171;
+  --sc-500: #ef4444;
+  --sc-600: #dc2626;
+  --sc-700: #b91c1c;
+  --sc-800: #991b1b;
+  --sc-900: #7f1d1d;
+  --sc-950: #450a0a;
+}
+
+/* Theme Yellow */
+:root[data-accent="yellow"] {
+  --tc-50: #fefce8;
+  --tc-100: #fef9c3;
+  --tc-200: #fef08a;
+  --tc-300: #fde047;
+  --tc-400: #facc15;
+  --tc-500: #eab308;
+  --tc-600: #ca8a04;
+  --tc-700: #a16207;
+  --tc-800: #854d0e;
+  --tc-900: #713f12;
+  --tc-950: #422006;
+  --color-primary-500-rgb: 234, 179, 8;
+
+  --sc-50: #fff7ed;
+  --sc-100: #ffedd5;
+  --sc-200: #fed7aa;
+  --sc-300: #fdba74;
+  --sc-400: #fb923c;
+  --sc-500: #f97316;
+  --sc-600: #ea580c;
+  --sc-700: #c2410c;
+  --sc-800: #9a3412;
+  --sc-900: #7c2d12;
+  --sc-950: #431407;
+}
+
+/* Theme Lime */
+:root[data-accent="lime"] {
+  --tc-50: #f7fee7;
+  --tc-100: #ecfccb;
+  --tc-200: #d9f99d;
+  --tc-300: #bef264;
+  --tc-400: #a3e635;
+  --tc-500: #84cc16;
+  --tc-600: #65a30d;
+  --tc-700: #4d7c0f;
+  --tc-800: #3f6212;
+  --tc-900: #365314;
+  --tc-950: #1a2e05;
+  --color-primary-500-rgb: 132, 204, 22;
+
+  --sc-50: #ecfdf5;
+  --sc-100: #d1fae5;
+  --sc-200: #a7f3d0;
+  --sc-300: #6ee7b7;
+  --sc-400: #34d399;
+  --sc-500: #10b981;
+  --sc-600: #059669;
+  --sc-700: #047857;
+  --sc-800: #065f46;
+  --sc-900: #064e3b;
+  --sc-950: #022c22;
+}
+
+/* Theme Amber */
+:root[data-accent="amber"] {
+  --tc-50: #fffbeb;
+  --tc-100: #fef3c7;
+  --tc-200: #fde68a;
+  --tc-300: #fcd34d;
+  --tc-400: #fbbf24;
+  --tc-500: #f59e0b;
+  --tc-600: #d97706;
+  --tc-700: #b45309;
+  --tc-800: #92400e;
+  --tc-900: #78350f;
+  --tc-950: #451a03;
+  --color-primary-500-rgb: 245, 158, 11;
+
+  --sc-50: #fff7ed;
+  --sc-100: #ffedd5;
+  --sc-200: #fed7aa;
+  --sc-300: #fdba74;
+  --sc-400: #fb923c;
+  --sc-500: #f97316;
+  --sc-600: #ea580c;
+  --sc-700: #c2410c;
+  --sc-800: #9a3412;
+  --sc-900: #7c2d12;
+  --sc-950: #431407;
+}
+
+/* Theme Sky */
+:root[data-accent="sky"] {
+  --tc-50: #f0f9ff;
+  --tc-100: #e0f2fe;
+  --tc-200: #bae6fd;
+  --tc-300: #7dd3fc;
+  --tc-400: #38bdf8;
+  --tc-500: #0ea5e9;
+  --tc-600: #0284c7;
+  --tc-700: #0369a1;
+  --tc-800: #075985;
+  --tc-900: #0c4a6e;
+  --tc-950: #082f49;
+  --color-primary-500-rgb: 14, 165, 233;
+
+  --sc-50: #eff6ff;
+  --sc-100: #dbeafe;
+  --sc-200: #bfdbfe;
+  --sc-300: #93c5fd;
+  --sc-400: #60a5fa;
+  --sc-500: #3b82f6;
+  --sc-600: #2563eb;
+  --sc-700: #1d4ed8;
+  --sc-800: #1e40af;
+  --sc-900: #1e3a8a;
+  --sc-950: #172554;
+}
+
+
+
+/* Theme crimson */
+:root[data-accent="crimson"] {
+  --tc-50: #fdecf0;
+  --tc-100: #fbd0d9;
+  --tc-200: #f7abba;
+  --tc-300: #f37c94;
+  --tc-400: #ee4466;
+  --tc-500: #dc143c;
+  --tc-600: #bb1133;
+  --tc-700: #960e29;
+  --tc-800: #700a1f;
+  --tc-900: #4b0714;
+  --tc-950: #25030a;
+  --color-primary-500-rgb: 220, 20, 60;
+
+  --sc-50: #ecfdfa;
+  --sc-100: #d0fbf2;
+  --sc-200: #abf7e8;
+  --sc-300: #7cf3db;
+  --sc-400: #44eecc;
+  --sc-500: #14dcb4;
+  --sc-600: #11bb99;
+  --sc-700: #0e967a;
+  --sc-800: #0a705c;
+  --sc-900: #074b3d;
+  --sc-950: #03251f;
+}
+
+/* Theme ruby */
+:root[data-accent="ruby"] {
+  --tc-50: #feecf3;
+  --tc-100: #fbd0e0;
+  --tc-200: #f9aac7;
+  --tc-300: #f57aa8;
+  --tc-400: #f14183;
+  --tc-500: #e0115f;
+  --tc-600: #be0e50;
+  --tc-700: #980c40;
+  --tc-800: #720930;
+  --tc-900: #4c0620;
+  --tc-950: #260310;
+  --color-primary-500-rgb: 224, 17, 95;
+
+  --sc-50: #ecfef7;
+  --sc-100: #d0fbeb;
+  --sc-200: #aaf9db;
+  --sc-300: #7af5c7;
+  --sc-400: #41f1af;
+  --sc-500: #11e092;
+  --sc-600: #0ebe7c;
+  --sc-700: #0c9863;
+  --sc-800: #09724a;
+  --sc-900: #064c31;
+  --sc-950: #032619;
+}
+
+/* Theme tomato */
+:root[data-accent="tomato"] {
+  --tc-50: #ffeeeb;
+  --tc-100: #ffd4cc;
+  --tc-200: #ffb1a3;
+  --tc-300: #ff8670;
+  --tc-400: #ff5233;
+  --tc-500: #ff6347;
+  --tc-600: #cc1f00;
+  --tc-700: #a31900;
+  --tc-800: #7a1300;
+  --tc-900: #520c00;
+  --tc-950: #290600;
+  --color-primary-500-rgb: 255, 99, 71;
+
+  --sc-50: #ebfcff;
+  --sc-100: #ccf7ff;
+  --sc-200: #a3f1ff;
+  --sc-300: #70e9ff;
+  --sc-400: #33e0ff;
+  --sc-500: #47e3ff;
+  --sc-600: #00adcc;
+  --sc-700: #008aa3;
+  --sc-800: #00687a;
+  --sc-900: #004552;
+  --sc-950: #002329;
+}
+
+/* Theme coral */
+:root[data-accent="coral"] {
+  --tc-50: #fff0eb;
+  --tc-100: #ffdacc;
+  --tc-200: #ffbca3;
+  --tc-300: #ff9770;
+  --tc-400: #ff6a33;
+  --tc-500: #ff7f50;
+  --tc-600: #cc3700;
+  --tc-700: #a32c00;
+  --tc-800: #7a2100;
+  --tc-900: #521600;
+  --tc-950: #290b00;
+  --color-primary-500-rgb: 255, 127, 80;
+
+  --sc-50: #ebfaff;
+  --sc-100: #ccf1ff;
+  --sc-200: #a3e6ff;
+  --sc-300: #70d9ff;
+  --sc-400: #33c8ff;
+  --sc-500: #50d0ff;
+  --sc-600: #0095cc;
+  --sc-700: #0077a3;
+  --sc-800: #005a7a;
+  --sc-900: #003c52;
+  --sc-950: #001e29;
+}
+
+/* Theme salmon */
+:root[data-accent="salmon"] {
+  --tc-50: #feedeb;
+  --tc-100: #fdd3ce;
+  --tc-200: #fcafa6;
+  --tc-300: #fa8375;
+  --tc-400: #f84e3a;
+  --tc-500: #fa8072;
+  --tc-600: #c51b07;
+  --tc-700: #9e1506;
+  --tc-800: #761004;
+  --tc-900: #4f0b03;
+  --tc-950: #270501;
+  --color-primary-500-rgb: 250, 128, 114;
+
+  --sc-50: #ebfcfe;
+  --sc-100: #cef8fd;
+  --sc-200: #a6f3fc;
+  --sc-300: #75ecfa;
+  --sc-400: #3ae4f8;
+  --sc-500: #72ecfa;
+  --sc-600: #07b1c5;
+  --sc-700: #068e9e;
+  --sc-800: #046a76;
+  --sc-900: #03474f;
+  --sc-950: #012327;
+}
+
+/* Theme sienna */
+:root[data-accent="sienna"] {
+  --tc-50: #fbf3ef;
+  --tc-100: #f4e0d7;
+  --tc-200: #ebc8b7;
+  --tc-300: #e0a990;
+  --tc-400: #d28560;
+  --tc-500: #a0522d;
+  --tc-600: #9f522d;
+  --tc-700: #7f4124;
+  --tc-800: #60311b;
+  --tc-900: #402112;
+  --tc-950: #201009;
+  --color-primary-500-rgb: 160, 82, 45;
+
+  --sc-50: #eff7fb;
+  --sc-100: #d7ebf4;
+  --sc-200: #b7daeb;
+  --sc-300: #90c6e0;
+  --sc-400: #60add2;
+  --sc-500: #2d7ba0;
+  --sc-600: #2d7a9f;
+  --sc-700: #24627f;
+  --sc-800: #1b4960;
+  --sc-900: #123140;
+  --sc-950: #091820;
+}
+
+/* Theme rust */
+:root[data-accent="rust"] {
+  --tc-50: #fef1ec;
+  --tc-100: #fbddd0;
+  --tc-200: #f8c1aa;
+  --tc-300: #f59f7a;
+  --tc-400: #f17641;
+  --tc-500: #b7410e;
+  --tc-600: #be430e;
+  --tc-700: #98360c;
+  --tc-800: #722809;
+  --tc-900: #4c1b06;
+  --tc-950: #260d03;
+  --color-primary-500-rgb: 183, 65, 14;
+
+  --sc-50: #ecf8fe;
+  --sc-100: #d0eefb;
+  --sc-200: #aae1f8;
+  --sc-300: #7ad0f5;
+  --sc-400: #41bcf1;
+  --sc-500: #0e84b7;
+  --sc-600: #0e89be;
+  --sc-700: #0c6d98;
+  --sc-800: #095272;
+  --sc-900: #06374c;
+  --sc-950: #031b26;
+}
+
+/* Theme bronze */
+:root[data-accent="bronze"] {
+  --tc-50: #fbf5ef;
+  --tc-100: #f5e5d6;
+  --tc-200: #edd1b5;
+  --tc-300: #e3b78c;
+  --tc-400: #d7995b;
+  --tc-500: #cd7f32;
+  --tc-600: #a46628;
+  --tc-700: #835120;
+  --tc-800: #623d18;
+  --tc-900: #422910;
+  --tc-950: #211408;
+  --color-primary-500-rgb: 205, 127, 50;
+
+  --sc-50: #eff5fb;
+  --sc-100: #d6e6f5;
+  --sc-200: #b5d1ed;
+  --sc-300: #8cb8e3;
+  --sc-400: #5b99d7;
+  --sc-500: #3280cd;
+  --sc-600: #2866a4;
+  --sc-700: #205283;
+  --sc-800: #183d62;
+  --sc-900: #102942;
+  --sc-950: #081421;
+}
+
+/* Theme gold */
+:root[data-accent="gold"] {
+  --tc-50: #fffceb;
+  --tc-100: #fff7cc;
+  --tc-200: #fff1a3;
+  --tc-300: #ffe970;
+  --tc-400: #ffdf33;
+  --tc-500: #ffd700;
+  --tc-600: #ccac00;
+  --tc-700: #a38a00;
+  --tc-800: #7a6700;
+  --tc-900: #524500;
+  --tc-950: #292200;
+  --color-primary-500-rgb: 255, 215, 0;
+
+  --sc-50: #ebeeff;
+  --sc-100: #ccd4ff;
+  --sc-200: #a3b2ff;
+  --sc-300: #7087ff;
+  --sc-400: #3353ff;
+  --sc-500: #0028ff;
+  --sc-600: #0020cc;
+  --sc-700: #001aa3;
+  --sc-800: #00137a;
+  --sc-900: #000d52;
+  --sc-950: #000629;
+}
+
+/* Theme olive */
+:root[data-accent="olive"] {
+  --tc-50: #ffffeb;
+  --tc-100: #ffffcc;
+  --tc-200: #ffffa3;
+  --tc-300: #ffff70;
+  --tc-400: #ffff33;
+  --tc-500: #808000;
+  --tc-600: #cccc00;
+  --tc-700: #a3a300;
+  --tc-800: #7a7a00;
+  --tc-900: #525200;
+  --tc-950: #292900;
+  --color-primary-500-rgb: 128, 128, 0;
+
+  --sc-50: #ebebff;
+  --sc-100: #ccccff;
+  --sc-200: #a3a3ff;
+  --sc-300: #7070ff;
+  --sc-400: #3333ff;
+  --sc-500: #000080;
+  --sc-600: #0000cc;
+  --sc-700: #0000a3;
+  --sc-800: #00007a;
+  --sc-900: #000052;
+  --sc-950: #000029;
+}
+
+/* Theme chartreuse */
+:root[data-accent="chartreuse"] {
+  --tc-50: #f5ffeb;
+  --tc-100: #e5ffcc;
+  --tc-200: #d1ffa3;
+  --tc-300: #b7ff70;
+  --tc-400: #99ff33;
+  --tc-500: #7fff00;
+  --tc-600: #66cc00;
+  --tc-700: #51a300;
+  --tc-800: #3d7a00;
+  --tc-900: #295200;
+  --tc-950: #142900;
+  --color-primary-500-rgb: 127, 255, 0;
+
+  --sc-50: #f5ebff;
+  --sc-100: #e6ccff;
+  --sc-200: #d1a3ff;
+  --sc-300: #b870ff;
+  --sc-400: #9933ff;
+  --sc-500: #8000ff;
+  --sc-600: #6600cc;
+  --sc-700: #5200a3;
+  --sc-800: #3d007a;
+  --sc-900: #290052;
+  --sc-950: #140029;
+}
+
+/* Theme forest */
+:root[data-accent="forest"] {
+  --tc-50: #effbef;
+  --tc-100: #d6f5d6;
+  --tc-200: #b5edb5;
+  --tc-300: #8ce38c;
+  --tc-400: #5bd75b;
+  --tc-500: #228b22;
+  --tc-600: #28a428;
+  --tc-700: #208320;
+  --tc-800: #186218;
+  --tc-900: #104210;
+  --tc-950: #082108;
+  --color-primary-500-rgb: 34, 139, 34;
+
+  --sc-50: #fbeffb;
+  --sc-100: #f5d6f5;
+  --sc-200: #edb5ed;
+  --sc-300: #e38ce3;
+  --sc-400: #d75bd7;
+  --sc-500: #8b228b;
+  --sc-600: #a428a4;
+  --sc-700: #832083;
+  --sc-800: #621862;
+  --sc-900: #421042;
+  --sc-950: #210821;
+}
+
+/* Theme pine */
+:root[data-accent="pine"] {
+  --tc-50: #ebfffd;
+  --tc-100: #ccfffa;
+  --tc-200: #a4fef7;
+  --tc-300: #71fef2;
+  --tc-400: #35fded;
+  --tc-500: #01796f;
+  --tc-600: #02caba;
+  --tc-700: #01a294;
+  --tc-800: #01796f;
+  --tc-900: #01514a;
+  --tc-950: #002825;
+  --color-primary-500-rgb: 1, 121, 111;
+
+  --sc-50: #ffebec;
+  --sc-100: #ffccd1;
+  --sc-200: #fea4ab;
+  --sc-300: #fe717d;
+  --sc-400: #fd3545;
+  --sc-500: #79010b;
+  --sc-600: #ca0212;
+  --sc-700: #a2010f;
+  --sc-800: #79010b;
+  --sc-900: #510107;
+  --sc-950: #280004;
+}
+
+/* Theme mint */
+:root[data-accent="mint"] {
+  --tc-50: #ebffeb;
+  --tc-100: #ccffcc;
+  --tc-200: #a3ffa3;
+  --tc-300: #70ff70;
+  --tc-400: #33ff33;
+  --tc-500: #98ff98;
+  --tc-600: #00cc00;
+  --tc-700: #00a300;
+  --tc-800: #007a00;
+  --tc-900: #005200;
+  --tc-950: #002900;
+  --color-primary-500-rgb: 152, 255, 152;
+
+  --sc-50: #ffebff;
+  --sc-100: #ffccff;
+  --sc-200: #ffa3ff;
+  --sc-300: #ff70ff;
+  --sc-400: #ff33ff;
+  --sc-500: #ff98ff;
+  --sc-600: #cc00cc;
+  --sc-700: #a300a3;
+  --sc-800: #7a007a;
+  --sc-900: #520052;
+  --sc-950: #290029;
+}
+
+/* Theme aegean */
+:root[data-accent="aegean"] {
+  --tc-50: #eff5fb;
+  --tc-100: #d7e5f4;
+  --tc-200: #b7d0eb;
+  --tc-300: #90b6e0;
+  --tc-400: #6097d2;
+  --tc-500: #1f456e;
+  --tc-600: #2d649f;
+  --tc-700: #24507f;
+  --tc-800: #1b3c5f;
+  --tc-900: #122840;
+  --tc-950: #091420;
+  --color-primary-500-rgb: 31, 69, 110;
+
+  --sc-50: #fbf5ef;
+  --sc-100: #f4e6d7;
+  --sc-200: #ebd2b7;
+  --sc-300: #e0b990;
+  --sc-400: #d29b60;
+  --sc-500: #6e481f;
+  --sc-600: #9f682d;
+  --sc-700: #7f5324;
+  --sc-800: #5f3f1b;
+  --sc-900: #402a12;
+  --sc-950: #201509;
+}
+
+/* Theme ocean */
+:root[data-accent="ocean"] {
+  --tc-50: #ebf7ff;
+  --tc-100: #ccecff;
+  --tc-200: #a3ddff;
+  --tc-300: #70caff;
+  --tc-400: #33b3ff;
+  --tc-500: #0077be;
+  --tc-600: #0080cc;
+  --tc-700: #0066a3;
+  --tc-800: #004d7a;
+  --tc-900: #003352;
+  --tc-950: #001a29;
+  --color-primary-500-rgb: 0, 119, 190;
+
+  --sc-50: #fff2eb;
+  --sc-100: #ffdfcc;
+  --sc-200: #ffc6a3;
+  --sc-300: #ffa670;
+  --sc-400: #ff7f33;
+  --sc-500: #be4700;
+  --sc-600: #cc4c00;
+  --sc-700: #a33d00;
+  --sc-800: #7a2e00;
+  --sc-900: #521e00;
+  --sc-950: #290f00;
+}
+
+/* Theme azure */
+:root[data-accent="azure"] {
+  --tc-50: #ebf5ff;
+  --tc-100: #cce5ff;
+  --tc-200: #a3d1ff;
+  --tc-300: #70b7ff;
+  --tc-400: #3399ff;
+  --tc-500: #007fff;
+  --tc-600: #0066cc;
+  --tc-700: #0051a3;
+  --tc-800: #003d7a;
+  --tc-900: #002952;
+  --tc-950: #001429;
+  --color-primary-500-rgb: 0, 127, 255;
+
+  --sc-50: #fff5eb;
+  --sc-100: #ffe6cc;
+  --sc-200: #ffd1a3;
+  --sc-300: #ffb870;
+  --sc-400: #ff9933;
+  --sc-500: #ff8000;
+  --sc-600: #cc6600;
+  --sc-700: #a35200;
+  --sc-800: #7a3d00;
+  --sc-900: #522900;
+  --sc-950: #291400;
+}
+
+/* Theme navy */
+:root[data-accent="navy"] {
+  --tc-50: #ebebff;
+  --tc-100: #ccccff;
+  --tc-200: #a3a3ff;
+  --tc-300: #7070ff;
+  --tc-400: #3333ff;
+  --tc-500: #000080;
+  --tc-600: #0000cc;
+  --tc-700: #0000a3;
+  --tc-800: #00007a;
+  --tc-900: #000052;
+  --tc-950: #000029;
+  --color-primary-500-rgb: 0, 0, 128;
+
+  --sc-50: #ffffeb;
+  --sc-100: #ffffcc;
+  --sc-200: #ffffa3;
+  --sc-300: #ffff70;
+  --sc-400: #ffff33;
+  --sc-500: #808000;
+  --sc-600: #cccc00;
+  --sc-700: #a3a300;
+  --sc-800: #7a7a00;
+  --sc-900: #525200;
+  --sc-950: #292900;
+}
+
+/* Theme cobalt */
+:root[data-accent="cobalt"] {
+  --tc-50: #ebf3ff;
+  --tc-100: #cce1ff;
+  --tc-200: #a3c9ff;
+  --tc-300: #70abff;
+  --tc-400: #3388ff;
+  --tc-500: #0047ab;
+  --tc-600: #0055cc;
+  --tc-700: #0044a3;
+  --tc-800: #00337a;
+  --tc-900: #002252;
+  --tc-950: #001129;
+  --color-primary-500-rgb: 0, 71, 171;
+
+  --sc-50: #fff7eb;
+  --sc-100: #ffeacc;
+  --sc-200: #ffd9a3;
+  --sc-300: #ffc470;
+  --sc-400: #ffaa33;
+  --sc-500: #ab6400;
+  --sc-600: #cc7700;
+  --sc-700: #a35f00;
+  --sc-800: #7a4800;
+  --sc-900: #523000;
+  --sc-950: #291800;
+}
+
+/* Theme sapphire */
+:root[data-accent="sapphire"] {
+  --tc-50: #ecf3fd;
+  --tc-100: #d0e1fb;
+  --tc-200: #aac9f8;
+  --tc-300: #7baaf4;
+  --tc-400: #4286f0;
+  --tc-500: #0f52ba;
+  --tc-600: #0f53bd;
+  --tc-700: #0c4397;
+  --tc-800: #093271;
+  --tc-900: #06214c;
+  --tc-950: #031126;
+  --color-primary-500-rgb: 15, 82, 186;
+
+  --sc-50: #fdf7ec;
+  --sc-100: #fbead0;
+  --sc-200: #f8daaa;
+  --sc-300: #f4c57b;
+  --sc-400: #f0ac42;
+  --sc-500: #ba770f;
+  --sc-600: #bd790f;
+  --sc-700: #97610c;
+  --sc-800: #714809;
+  --sc-900: #4c3006;
+  --sc-950: #261803;
+}
+
+/* Theme lapis */
+:root[data-accent="lapis"] {
+  --tc-50: #eff5fb;
+  --tc-100: #d6e5f5;
+  --tc-200: #b5d1ed;
+  --tc-300: #8cb8e3;
+  --tc-400: #5b99d7;
+  --tc-500: #26619c;
+  --tc-600: #2866a4;
+  --tc-700: #205283;
+  --tc-800: #183d62;
+  --tc-900: #102942;
+  --tc-950: #081421;
+  --color-primary-500-rgb: 38, 97, 156;
+
+  --sc-50: #fbf5ef;
+  --sc-100: #f5e6d6;
+  --sc-200: #edd1b5;
+  --sc-300: #e3b88c;
+  --sc-400: #d7995b;
+  --sc-500: #9c6126;
+  --sc-600: #a46628;
+  --sc-700: #835220;
+  --sc-800: #623d18;
+  --sc-900: #422910;
+  --sc-950: #211408;
+}
+
+/* Theme plum */
+:root[data-accent="plum"] {
+  --tc-50: #faf0fa;
+  --tc-100: #f2d9f2;
+  --tc-200: #e7bbe7;
+  --tc-300: #d996d9;
+  --tc-400: #c969c9;
+  --tc-500: #dda0dd;
+  --tc-600: #963696;
+  --tc-700: #782b78;
+  --tc-800: #5a205a;
+  --tc-900: #3c163c;
+  --tc-950: #1e0b1e;
+  --color-primary-500-rgb: 221, 160, 221;
+
+  --sc-50: #f0faf0;
+  --sc-100: #d9f2d9;
+  --sc-200: #bbe7bb;
+  --sc-300: #96d996;
+  --sc-400: #69c969;
+  --sc-500: #a0dda0;
+  --sc-600: #369636;
+  --sc-700: #2b782b;
+  --sc-800: #205a20;
+  --sc-900: #163c16;
+  --sc-950: #0b1e0b;
+}
+
+/* Theme orchid */
+:root[data-accent="orchid"] {
+  --tc-50: #fbeffa;
+  --tc-100: #f5d6f3;
+  --tc-200: #ecb6ea;
+  --tc-300: #e28ede;
+  --tc-400: #d55dd1;
+  --tc-500: #da70d6;
+  --tc-600: #a22a9e;
+  --tc-700: #82227e;
+  --tc-800: #61195f;
+  --tc-900: #41113f;
+  --tc-950: #200820;
+  --color-primary-500-rgb: 218, 112, 214;
+
+  --sc-50: #effbef;
+  --sc-100: #d6f5d8;
+  --sc-200: #b6ecb8;
+  --sc-300: #8ee291;
+  --sc-400: #5dd561;
+  --sc-500: #70da74;
+  --sc-600: #2aa22e;
+  --sc-700: #228225;
+  --sc-800: #19611c;
+  --sc-900: #114113;
+  --sc-950: #082009;
+}
+
+/* Theme magenta */
+:root[data-accent="magenta"] {
+  --tc-50: #ffebff;
+  --tc-100: #ffccff;
+  --tc-200: #ffa3ff;
+  --tc-300: #ff70ff;
+  --tc-400: #ff33ff;
+  --tc-500: #ff00ff;
+  --tc-600: #cc00cc;
+  --tc-700: #a300a3;
+  --tc-800: #7a007a;
+  --tc-900: #520052;
+  --tc-950: #290029;
+  --color-primary-500-rgb: 255, 0, 255;
+
+  --sc-50: #ebffeb;
+  --sc-100: #ccffcc;
+  --sc-200: #a3ffa3;
+  --sc-300: #70ff70;
+  --sc-400: #33ff33;
+  --sc-500: #00ff00;
+  --sc-600: #00cc00;
+  --sc-700: #00a300;
+  --sc-800: #007a00;
+  --sc-900: #005200;
+  --sc-950: #002900;
+}
+
+/* Theme berry */
+:root[data-accent="berry"] {
+  --tc-50: #f5edfd;
+  --tc-100: #e6d2f9;
+  --tc-200: #d2aef4;
+  --tc-300: #ba81ee;
+  --tc-400: #9c4ce6;
+  --tc-500: #8a2be2;
+  --tc-600: #6919b3;
+  --tc-700: #541490;
+  --tc-800: #3f0f6c;
+  --tc-900: #2a0a48;
+  --tc-950: #150524;
+  --color-primary-500-rgb: 138, 43, 226;
+
+  --sc-50: #f5fded;
+  --sc-100: #e5f9d2;
+  --sc-200: #d0f4ae;
+  --sc-300: #b6ee81;
+  --sc-400: #96e64c;
+  --sc-500: #83e22b;
+  --sc-600: #63b319;
+  --sc-700: #4f9014;
+  --sc-800: #3b6c0f;
+  --sc-900: #28480a;
+  --sc-950: #142405;
+}
+
+/* Theme grape */
+:root[data-accent="grape"] {
+  --tc-50: #f5effb;
+  --tc-100: #e7d7f4;
+  --tc-200: #d3b7ec;
+  --tc-300: #bb8ee1;
+  --tc-400: #9d5ed4;
+  --tc-500: #6f2da8;
+  --tc-600: #6a2ba1;
+  --tc-700: #552281;
+  --tc-800: #401a61;
+  --tc-900: #2b1140;
+  --tc-950: #150920;
+  --color-primary-500-rgb: 111, 45, 168;
+
+  --sc-50: #f4fbef;
+  --sc-100: #e4f4d7;
+  --sc-200: #cfecb7;
+  --sc-300: #b5e18e;
+  --sc-400: #95d45e;
+  --sc-500: #66a82d;
+  --sc-600: #62a12b;
+  --sc-700: #4e8122;
+  --sc-800: #3b611a;
+  --sc-900: #274011;
+  --sc-950: #142009;
+}
+
+/* Theme lilac */
+:root[data-accent="lilac"] {
+  --tc-50: #f7f2f7;
+  --tc-100: #ecdfec;
+  --tc-200: #ddc5dd;
+  --tc-300: #caa5ca;
+  --tc-400: #b37fb3;
+  --tc-500: #c8a2c8;
+  --tc-600: #804c80;
+  --tc-700: #673d67;
+  --tc-800: #4d2d4d;
+  --tc-900: #331e33;
+  --tc-950: #1a0f1a;
+  --color-primary-500-rgb: 200, 162, 200;
+
+  --sc-50: #f2f7f2;
+  --sc-100: #dfecdf;
+  --sc-200: #c5ddc5;
+  --sc-300: #a5caa5;
+  --sc-400: #7fb37f;
+  --sc-500: #a2c8a2;
+  --sc-600: #4c804c;
+  --sc-700: #3d673d;
+  --sc-800: #2d4d2d;
+  --sc-900: #1e331e;
+  --sc-950: #0f1a0f;
+}
+
+/* Theme lavender */
+:root[data-accent="lavender"] {
+  --tc-50: #eeeefc;
+  --tc-100: #d5d5f7;
+  --tc-200: #b3b3f0;
+  --tc-300: #8888e7;
+  --tc-400: #5555dd;
+  --tc-500: #e6e6fa;
+  --tc-600: #2222aa;
+  --tc-700: #1b1b88;
+  --tc-800: #141466;
+  --tc-900: #0e0e44;
+  --tc-950: #070722;
+  --color-primary-500-rgb: 230, 230, 250;
+
+  --sc-50: #fcfcee;
+  --sc-100: #f7f7d5;
+  --sc-200: #f0f0b3;
+  --sc-300: #e7e788;
+  --sc-400: #dddd55;
+  --sc-500: #fafae6;
+  --sc-600: #aaaa22;
+  --sc-700: #88881b;
+  --sc-800: #666614;
+  --sc-900: #44440e;
+  --sc-950: #222207;
+}
+
+/* Theme mauve */
+:root[data-accent="mauve"] {
+  --tc-50: #f7ebff;
+  --tc-100: #ebccff;
+  --tc-200: #dba3ff;
+  --tc-300: #c770ff;
+  --tc-400: #af33ff;
+  --tc-500: #e0b0ff;
+  --tc-600: #7c00cc;
+  --tc-700: #6300a3;
+  --tc-800: #4a007a;
+  --tc-900: #320052;
+  --tc-950: #190029;
+  --color-primary-500-rgb: 224, 176, 255;
+
+  --sc-50: #f3ffeb;
+  --sc-100: #e0ffcc;
+  --sc-200: #c7ffa3;
+  --sc-300: #a8ff70;
+  --sc-400: #83ff33;
+  --sc-500: #cfffb0;
+  --sc-600: #50cc00;
+  --sc-700: #40a300;
+  --sc-800: #307a00;
+  --sc-900: #205200;
+  --sc-950: #102900;
+}
+
+/* Theme slate */
+:root[data-accent="slate"] {
+  --tc-50: #f4f5f6;
+  --tc-100: #e2e6e9;
+  --tc-200: #cbd1d7;
+  --tc-300: #afb8c1;
+  --tc-400: #8c99a6;
+  --tc-500: #708090;
+  --tc-600: #596673;
+  --tc-700: #47525c;
+  --tc-800: #353d45;
+  --tc-900: #24292e;
+  --tc-950: #121417;
+  --color-primary-500-rgb: 112, 128, 144;
+
+  --sc-50: #f6f5f4;
+  --sc-100: #e9e6e2;
+  --sc-200: #d7d1cb;
+  --sc-300: #c1b8af;
+  --sc-400: #a6998c;
+  --sc-500: #908070;
+  --sc-600: #736659;
+  --sc-700: #5c5247;
+  --sc-800: #453d35;
+  --sc-900: #2e2924;
+  --sc-950: #171412;
+}
+
+/* Theme zinc */
+:root[data-accent="zinc"] {
+  --tc-50: #f2f4f7;
+  --tc-100: #e0e4eb;
+  --tc-200: #c7cfdc;
+  --tc-300: #a7b5c8;
+  --tc-400: #8295b0;
+  --tc-500: #a4b2c6;
+  --tc-600: #4f627d;
+  --tc-700: #3f4e64;
+  --tc-800: #2f3b4b;
+  --tc-900: #1f2732;
+  --tc-950: #101419;
+  --color-primary-500-rgb: 164, 178, 198;
+
+  --sc-50: #f7f5f2;
+  --sc-100: #ebe7e0;
+  --sc-200: #dcd3c7;
+  --sc-300: #c8baa7;
+  --sc-400: #b09d82;
+  --sc-500: #c6b8a4;
+  --sc-600: #7d6a4f;
+  --sc-700: #64553f;
+  --sc-800: #4b402f;
+  --sc-900: #322a1f;
+  --sc-950: #191510;
+}
+
+/* Theme charcoal */
+:root[data-accent="charcoal"] {
+  --tc-50: #f3f5f7;
+  --tc-100: #e1e6ea;
+  --tc-200: #c8d3da;
+  --tc-300: #aabac5;
+  --tc-400: #869dac;
+  --tc-500: #36454f;
+  --tc-600: #536a79;
+  --tc-700: #425561;
+  --tc-800: #324049;
+  --tc-900: #212a30;
+  --tc-950: #111518;
+  --color-primary-500-rgb: 54, 69, 79;
+
+  --sc-50: #f7f4f3;
+  --sc-100: #eae5e1;
+  --sc-200: #dacfc8;
+  --sc-300: #c5b5aa;
+  --sc-400: #ac9586;
+  --sc-500: #4f4036;
+  --sc-600: #796253;
+  --sc-700: #614f42;
+  --sc-800: #493b32;
+  --sc-900: #302721;
+  --sc-950: #181411;
+}
+
+/* Theme steel */
+:root[data-accent="steel"] {
+  --tc-50: #f0f5f9;
+  --tc-100: #dae7f1;
+  --tc-200: #bdd3e5;
+  --tc-300: #98bad7;
+  --tc-400: #6c9dc6;
+  --tc-500: #4682b4;
+  --tc-600: #396a93;
+  --tc-700: #2e5576;
+  --tc-800: #224058;
+  --tc-900: #172a3b;
+  --tc-950: #0b151d;
+  --color-primary-500-rgb: 70, 130, 180;
+
+  --sc-50: #f9f4f0;
+  --sc-100: #f1e4da;
+  --sc-200: #e5cfbd;
+  --sc-300: #d7b598;
+  --sc-400: #c6956c;
+  --sc-500: #b47846;
+  --sc-600: #936239;
+  --sc-700: #764e2e;
+  --sc-800: #583b22;
+  --sc-900: #3b2717;
+  --sc-950: #1d140b;
+}
+
+/* Theme silver */
+:root[data-accent="silver"] {
+  --tc-50: #f5f5f5;
+  --tc-100: #e6e6e6;
+  --tc-200: #d1d1d1;
+  --tc-300: #b8b8b8;
+  --tc-400: #999999;
+  --tc-500: #c0c0c0;
+  --tc-600: #666666;
+  --tc-700: #525252;
+  --tc-800: #3d3d3d;
+  --tc-900: #292929;
+  --tc-950: #141414;
+  --color-primary-500-rgb: 192, 192, 192;
+
+  --sc-50: #f5f5f5;
+  --sc-100: #e6e6e6;
+  --sc-200: #d1d1d1;
+  --sc-300: #b8b8b8;
+  --sc-400: #999999;
+  --sc-500: #c0c0c0;
+  --sc-600: #666666;
+  --sc-700: #525252;
+  --sc-800: #3d3d3d;
+  --sc-900: #292929;
+  --sc-950: #141414;
+}
+
+/* Theme sand */
+:root[data-accent="sand"] {
+  --tc-50: #f8f7f1;
+  --tc-100: #eeeadd;
+  --tc-200: #e1d9c1;
+  --tc-300: #d1c59f;
+  --tc-400: #bdab75;
+  --tc-500: #c2b280;
+  --tc-600: #8a7842;
+  --tc-700: #6e6035;
+  --tc-800: #534828;
+  --tc-900: #37301a;
+  --tc-950: #1c180d;
+  --color-primary-500-rgb: 194, 178, 128;
+
+  --sc-50: #f1f3f8;
+  --sc-100: #dde1ee;
+  --sc-200: #c1c9e1;
+  --sc-300: #9fabd1;
+  --sc-400: #7587bd;
+  --sc-500: #8090c2;
+  --sc-600: #42548a;
+  --sc-700: #35436e;
+  --sc-800: #283253;
+  --sc-900: #1a2137;
+  --sc-950: #0d111c;
+}
+
+
+/* Theme c-h0-s90 */
+:root[data-accent="c-h0-s90"] {
+  --tc-50: #feecec;
+  --tc-100: #fccfcf;
+  --tc-200: #faa8a8;
+  --tc-300: #f87777;
+  --tc-400: #f53d3d;
+  --tc-500: #f20d0d;
+  --tc-600: #c20a0a;
+  --tc-700: #9b0808;
+  --tc-800: #740606;
+  --tc-900: #4e0404;
+  --tc-950: #270202;
+  --color-primary-500-rgb: 242, 13, 13;
+
+  --sc-50: #ecfefe;
+  --sc-100: #cffcfc;
+  --sc-200: #a8fafa;
+  --sc-300: #77f8f8;
+  --sc-400: #3df5f5;
+  --sc-500: #0df2f2;
+  --sc-600: #0ac2c2;
+  --sc-700: #089b9b;
+  --sc-800: #067474;
+  --sc-900: #044e4e;
+  --sc-950: #022727;
+}
+
+/* Theme c-h14-s90 */
+:root[data-accent="c-h14-s90"] {
+  --tc-50: #fef0ec;
+  --tc-100: #fcd9cf;
+  --tc-200: #fabba8;
+  --tc-300: #f89577;
+  --tc-400: #f5683d;
+  --tc-500: #f2420d;
+  --tc-600: #c2350a;
+  --tc-700: #9b2a08;
+  --tc-800: #742006;
+  --tc-900: #4e1504;
+  --tc-950: #270b02;
+  --color-primary-500-rgb: 242, 66, 13;
+
+  --sc-50: #ecfafe;
+  --sc-100: #cff2fc;
+  --sc-200: #a8e7fa;
+  --sc-300: #77daf8;
+  --sc-400: #3dcaf5;
+  --sc-500: #0dbdf2;
+  --sc-600: #0a97c2;
+  --sc-700: #08799b;
+  --sc-800: #065b74;
+  --sc-900: #043c4e;
+  --sc-950: #021e27;
+}
+
+/* Theme c-h29-s90 */
+:root[data-accent="c-h29-s90"] {
+  --tc-50: #fef4ec;
+  --tc-100: #fce5cf;
+  --tc-200: #fad0a8;
+  --tc-300: #f8b577;
+  --tc-400: #f5963d;
+  --tc-500: #f27c0d;
+  --tc-600: #c2630a;
+  --tc-700: #9b4f08;
+  --tc-800: #743b06;
+  --tc-900: #4e2804;
+  --tc-950: #271402;
+  --color-primary-500-rgb: 242, 124, 13;
+
+  --sc-50: #ecf5fe;
+  --sc-100: #cfe6fc;
+  --sc-200: #a8d2fa;
+  --sc-300: #77baf8;
+  --sc-400: #3d9cf5;
+  --sc-500: #0d83f2;
+  --sc-600: #0a69c2;
+  --sc-700: #08549b;
+  --sc-800: #063f74;
+  --sc-900: #042a4e;
+  --sc-950: #021527;
+}
+
+/* Theme c-h43-s90 */
+:root[data-accent="c-h43-s90"] {
+  --tc-50: #fef9ec;
+  --tc-100: #fcefcf;
+  --tc-200: #fae3a8;
+  --tc-300: #f8d377;
+  --tc-400: #f5c13d;
+  --tc-500: #f2b10d;
+  --tc-600: #c28e0a;
+  --tc-700: #9b7108;
+  --tc-800: #745506;
+  --tc-900: #4e3904;
+  --tc-950: #271c02;
+  --color-primary-500-rgb: 242, 177, 13;
+
+  --sc-50: #ecf1fe;
+  --sc-100: #cfdcfc;
+  --sc-200: #a8bffa;
+  --sc-300: #779cf8;
+  --sc-400: #3d71f5;
+  --sc-500: #0d4ef2;
+  --sc-600: #0a3ec2;
+  --sc-700: #08329b;
+  --sc-800: #062574;
+  --sc-900: #04194e;
+  --sc-950: #020c27;
+}
+
+/* Theme c-h58-s90 */
+:root[data-accent="c-h58-s90"] {
+  --tc-50: #fefdec;
+  --tc-100: #fcfbcf;
+  --tc-200: #faf8a8;
+  --tc-300: #f8f477;
+  --tc-400: #f5ef3d;
+  --tc-500: #f2eb0d;
+  --tc-600: #c2bc0a;
+  --tc-700: #9b9608;
+  --tc-800: #747106;
+  --tc-900: #4e4b04;
+  --tc-950: #272602;
+  --color-primary-500-rgb: 242, 235, 13;
+
+  --sc-50: #ececfe;
+  --sc-100: #cfd0fc;
+  --sc-200: #a8abfa;
+  --sc-300: #777cf8;
+  --sc-400: #3d43f5;
+  --sc-500: #0d14f2;
+  --sc-600: #0a10c2;
+  --sc-700: #080d9b;
+  --sc-800: #060a74;
+  --sc-900: #04074e;
+  --sc-950: #020327;
+}
+
+/* Theme c-h72-s90 */
+:root[data-accent="c-h72-s90"] {
+  --tc-50: #fafeec;
+  --tc-100: #f3fccf;
+  --tc-200: #eafaa8;
+  --tc-300: #def877;
+  --tc-400: #d0f53d;
+  --tc-500: #c4f20d;
+  --tc-600: #9dc20a;
+  --tc-700: #7e9b08;
+  --tc-800: #5e7406;
+  --tc-900: #3f4e04;
+  --tc-950: #1f2702;
+  --color-primary-500-rgb: 196, 242, 13;
+
+  --sc-50: #efecfe;
+  --sc-100: #d8cffc;
+  --sc-200: #b8a8fa;
+  --sc-300: #9177f8;
+  --sc-400: #623df5;
+  --sc-500: #3b0df2;
+  --sc-600: #2f0ac2;
+  --sc-700: #26089b;
+  --sc-800: #1c0674;
+  --sc-900: #13044e;
+  --sc-950: #090227;
+}
+
+/* Theme c-h86-s90 */
+:root[data-accent="c-h86-s90"] {
+  --tc-50: #f6feec;
+  --tc-100: #e9fccf;
+  --tc-200: #d7faa8;
+  --tc-300: #c0f877;
+  --tc-400: #a5f53d;
+  --tc-500: #8ff20d;
+  --tc-600: #72c20a;
+  --tc-700: #5b9b08;
+  --tc-800: #457406;
+  --tc-900: #2e4e04;
+  --tc-950: #172702;
+  --color-primary-500-rgb: 143, 242, 13;
+
+  --sc-50: #f4ecfe;
+  --sc-100: #e2cffc;
+  --sc-200: #cca8fa;
+  --sc-300: #af77f8;
+  --sc-400: #8d3df5;
+  --sc-500: #700df2;
+  --sc-600: #5a0ac2;
+  --sc-700: #48089b;
+  --sc-800: #360674;
+  --sc-900: #24044e;
+  --sc-950: #120227;
+}
+
+/* Theme c-h101-s90 */
+:root[data-accent="c-h101-s90"] {
+  --tc-50: #f1feec;
+  --tc-100: #ddfccf;
+  --tc-200: #c2faa8;
+  --tc-300: #a0f877;
+  --tc-400: #77f53d;
+  --tc-500: #55f20d;
+  --tc-600: #44c20a;
+  --tc-700: #379b08;
+  --tc-800: #297406;
+  --tc-900: #1b4e04;
+  --tc-950: #0e2702;
+  --color-primary-500-rgb: 85, 242, 13;
+
+  --sc-50: #f8ecfe;
+  --sc-100: #eecffc;
+  --sc-200: #e0a8fa;
+  --sc-300: #cf77f8;
+  --sc-400: #bb3df5;
+  --sc-500: #aa0df2;
+  --sc-600: #880ac2;
+  --sc-700: #6d089b;
+  --sc-800: #510674;
+  --sc-900: #36044e;
+  --sc-950: #1b0227;
+}
+
+/* Theme c-h115-s90 */
+:root[data-accent="c-h115-s90"] {
+  --tc-50: #edfeec;
+  --tc-100: #d2fccf;
+  --tc-200: #affaa8;
+  --tc-300: #82f877;
+  --tc-400: #4df53d;
+  --tc-500: #20f20d;
+  --tc-600: #1ac20a;
+  --tc-700: #149b08;
+  --tc-800: #0f7406;
+  --tc-900: #0a4e04;
+  --tc-950: #052702;
+  --color-primary-500-rgb: 32, 242, 13;
+
+  --sc-50: #fcecfe;
+  --sc-100: #f9cffc;
+  --sc-200: #f4a8fa;
+  --sc-300: #ed77f8;
+  --sc-400: #e53df5;
+  --sc-500: #df0df2;
+  --sc-600: #b20ac2;
+  --sc-700: #8f089b;
+  --sc-800: #6b0674;
+  --sc-900: #47044e;
+  --sc-950: #240227;
+}
+
+/* Theme c-h130-s90 */
+:root[data-accent="c-h130-s90"] {
+  --tc-50: #ecfeef;
+  --tc-100: #cffcd6;
+  --tc-200: #a8fab6;
+  --tc-300: #77f88d;
+  --tc-400: #3df55c;
+  --tc-500: #0df233;
+  --tc-600: #0ac229;
+  --tc-700: #089b21;
+  --tc-800: #067418;
+  --tc-900: #044e10;
+  --tc-950: #022708;
+  --color-primary-500-rgb: 13, 242, 51;
+
+  --sc-50: #feecfb;
+  --sc-100: #fccff5;
+  --sc-200: #faa8ed;
+  --sc-300: #f877e2;
+  --sc-400: #f53dd6;
+  --sc-500: #f20dcc;
+  --sc-600: #c20aa3;
+  --sc-700: #9b0883;
+  --sc-800: #740662;
+  --sc-900: #4e0441;
+  --sc-950: #270221;
+}
+
+/* Theme c-h144-s90 */
+:root[data-accent="c-h144-s90"] {
+  --tc-50: #ecfef3;
+  --tc-100: #cffce1;
+  --tc-200: #a8fac9;
+  --tc-300: #77f8ab;
+  --tc-400: #3df587;
+  --tc-500: #0df269;
+  --tc-600: #0ac254;
+  --tc-700: #089b43;
+  --tc-800: #067432;
+  --tc-900: #044e21;
+  --tc-950: #022711;
+  --color-primary-500-rgb: 13, 242, 105;
+
+  --sc-50: #feecf7;
+  --sc-100: #fccfea;
+  --sc-200: #faa8d9;
+  --sc-300: #f877c4;
+  --sc-400: #f53dab;
+  --sc-500: #f20d96;
+  --sc-600: #c20a78;
+  --sc-700: #9b0860;
+  --sc-800: #740648;
+  --sc-900: #4e0430;
+  --sc-950: #270218;
+}
+
+/* Theme c-h158-s90 */
+:root[data-accent="c-h158-s90"] {
+  --tc-50: #ecfef7;
+  --tc-100: #cffcec;
+  --tc-200: #a8fadc;
+  --tc-300: #77f8c9;
+  --tc-400: #3df5b1;
+  --tc-500: #0df29e;
+  --tc-600: #0ac27e;
+  --tc-700: #089b65;
+  --tc-800: #06744c;
+  --tc-900: #044e33;
+  --tc-950: #022719;
+  --color-primary-500-rgb: 13, 242, 158;
+
+  --sc-50: #feecf2;
+  --sc-100: #fccfdf;
+  --sc-200: #faa8c6;
+  --sc-300: #f877a6;
+  --sc-400: #f53d81;
+  --sc-500: #f20d61;
+  --sc-600: #c20a4e;
+  --sc-700: #9b083e;
+  --sc-800: #74062f;
+  --sc-900: #4e041f;
+  --sc-950: #270210;
+}
+
+/* Theme c-h173-s90 */
+:root[data-accent="c-h173-s90"] {
+  --tc-50: #ecfefc;
+  --tc-100: #cffcf7;
+  --tc-200: #a8faf1;
+  --tc-300: #77f8e9;
+  --tc-400: #3df5df;
+  --tc-500: #0df2d7;
+  --tc-600: #0ac2ac;
+  --tc-700: #089b8a;
+  --tc-800: #067467;
+  --tc-900: #044e45;
+  --tc-950: #022722;
+  --color-primary-500-rgb: 13, 242, 215;
+
+  --sc-50: #feecee;
+  --sc-100: #fccfd4;
+  --sc-200: #faa8b1;
+  --sc-300: #f87786;
+  --sc-400: #f53d53;
+  --sc-500: #f20d28;
+  --sc-600: #c20a20;
+  --sc-700: #9b0819;
+  --sc-800: #740613;
+  --sc-900: #4e040d;
+  --sc-950: #270206;
+}
+
+/* Theme c-h187-s90 */
+:root[data-accent="c-h187-s90"] {
+  --tc-50: #ecfcfe;
+  --tc-100: #cff7fc;
+  --tc-200: #a8f1fa;
+  --tc-300: #77e9f8;
+  --tc-400: #3ddff5;
+  --tc-500: #0dd7f2;
+  --tc-600: #0aacc2;
+  --tc-700: #088a9b;
+  --tc-800: #066774;
+  --tc-900: #04454e;
+  --tc-950: #022227;
+  --color-primary-500-rgb: 13, 215, 242;
+
+  --sc-50: #feeeec;
+  --sc-100: #fcd4cf;
+  --sc-200: #fab1a8;
+  --sc-300: #f88677;
+  --sc-400: #f5533d;
+  --sc-500: #f2280d;
+  --sc-600: #c2200a;
+  --sc-700: #9b1908;
+  --sc-800: #741306;
+  --sc-900: #4e0d04;
+  --sc-950: #270602;
+}
+
+/* Theme c-h202-s90 */
+:root[data-accent="c-h202-s90"] {
+  --tc-50: #ecf7fe;
+  --tc-100: #cfecfc;
+  --tc-200: #a8dcfa;
+  --tc-300: #77c9f8;
+  --tc-400: #3db1f5;
+  --tc-500: #0d9ef2;
+  --tc-600: #0a7ec2;
+  --tc-700: #08659b;
+  --tc-800: #064c74;
+  --tc-900: #04334e;
+  --tc-950: #021927;
+  --color-primary-500-rgb: 13, 158, 242;
+
+  --sc-50: #fef2ec;
+  --sc-100: #fcdfcf;
+  --sc-200: #fac6a8;
+  --sc-300: #f8a677;
+  --sc-400: #f5813d;
+  --sc-500: #f2610d;
+  --sc-600: #c24e0a;
+  --sc-700: #9b3e08;
+  --sc-800: #742f06;
+  --sc-900: #4e1f04;
+  --sc-950: #271002;
+}
+
+/* Theme c-h216-s90 */
+:root[data-accent="c-h216-s90"] {
+  --tc-50: #ecf3fe;
+  --tc-100: #cfe1fc;
+  --tc-200: #a8c9fa;
+  --tc-300: #77abf8;
+  --tc-400: #3d87f5;
+  --tc-500: #0d69f2;
+  --tc-600: #0a54c2;
+  --tc-700: #08439b;
+  --tc-800: #063274;
+  --tc-900: #04214e;
+  --tc-950: #021127;
+  --color-primary-500-rgb: 13, 105, 242;
+
+  --sc-50: #fef7ec;
+  --sc-100: #fceacf;
+  --sc-200: #fad9a8;
+  --sc-300: #f8c477;
+  --sc-400: #f5ab3d;
+  --sc-500: #f2960d;
+  --sc-600: #c2780a;
+  --sc-700: #9b6008;
+  --sc-800: #744806;
+  --sc-900: #4e3004;
+  --sc-950: #271802;
+}
+
+/* Theme c-h230-s90 */
+:root[data-accent="c-h230-s90"] {
+  --tc-50: #eceffe;
+  --tc-100: #cfd6fc;
+  --tc-200: #a8b6fa;
+  --tc-300: #778df8;
+  --tc-400: #3d5cf5;
+  --tc-500: #0d33f2;
+  --tc-600: #0a29c2;
+  --tc-700: #08219b;
+  --tc-800: #061874;
+  --tc-900: #04104e;
+  --tc-950: #020827;
+  --color-primary-500-rgb: 13, 51, 242;
+
+  --sc-50: #fefbec;
+  --sc-100: #fcf5cf;
+  --sc-200: #faeda8;
+  --sc-300: #f8e277;
+  --sc-400: #f5d63d;
+  --sc-500: #f2cc0d;
+  --sc-600: #c2a30a;
+  --sc-700: #9b8308;
+  --sc-800: #746206;
+  --sc-900: #4e4104;
+  --sc-950: #272102;
+}
+
+/* Theme c-h245-s90 */
+:root[data-accent="c-h245-s90"] {
+  --tc-50: #edecfe;
+  --tc-100: #d2cffc;
+  --tc-200: #afa8fa;
+  --tc-300: #8277f8;
+  --tc-400: #4c3df5;
+  --tc-500: #200df2;
+  --tc-600: #190ac2;
+  --tc-700: #14089b;
+  --tc-800: #0f0674;
+  --tc-900: #0a044e;
+  --tc-950: #050227;
+  --color-primary-500-rgb: 32, 13, 242;
+
+  --sc-50: #fcfeec;
+  --sc-100: #f9fccf;
+  --sc-200: #f4faa8;
+  --sc-300: #edf877;
+  --sc-400: #e6f53d;
+  --sc-500: #dff20d;
+  --sc-600: #b3c20a;
+  --sc-700: #8f9b08;
+  --sc-800: #6b7406;
+  --sc-900: #474e04;
+  --sc-950: #242702;
+}
+
+/* Theme c-h259-s90 */
+:root[data-accent="c-h259-s90"] {
+  --tc-50: #f1ecfe;
+  --tc-100: #ddcffc;
+  --tc-200: #c2a8fa;
+  --tc-300: #a077f8;
+  --tc-400: #773df5;
+  --tc-500: #550df2;
+  --tc-600: #440ac2;
+  --tc-700: #37089b;
+  --tc-800: #290674;
+  --tc-900: #1b044e;
+  --tc-950: #0e0227;
+  --color-primary-500-rgb: 85, 13, 242;
+
+  --sc-50: #f8feec;
+  --sc-100: #eefccf;
+  --sc-200: #e0faa8;
+  --sc-300: #cff877;
+  --sc-400: #bbf53d;
+  --sc-500: #aaf20d;
+  --sc-600: #88c20a;
+  --sc-700: #6d9b08;
+  --sc-800: #517406;
+  --sc-900: #364e04;
+  --sc-950: #1b2702;
+}
+
+/* Theme c-h274-s90 */
+:root[data-accent="c-h274-s90"] {
+  --tc-50: #f6ecfe;
+  --tc-100: #e9cffc;
+  --tc-200: #d7a8fa;
+  --tc-300: #c077f8;
+  --tc-400: #a53df5;
+  --tc-500: #8f0df2;
+  --tc-600: #720ac2;
+  --tc-700: #5b089b;
+  --tc-800: #450674;
+  --tc-900: #2e044e;
+  --tc-950: #170227;
+  --color-primary-500-rgb: 143, 13, 242;
+
+  --sc-50: #f4feec;
+  --sc-100: #e2fccf;
+  --sc-200: #ccfaa8;
+  --sc-300: #aff877;
+  --sc-400: #8df53d;
+  --sc-500: #70f20d;
+  --sc-600: #5ac20a;
+  --sc-700: #489b08;
+  --sc-800: #367406;
+  --sc-900: #244e04;
+  --sc-950: #122702;
+}
+
+/* Theme c-h288-s90 */
+:root[data-accent="c-h288-s90"] {
+  --tc-50: #faecfe;
+  --tc-100: #f3cffc;
+  --tc-200: #eaa8fa;
+  --tc-300: #de77f8;
+  --tc-400: #d03df5;
+  --tc-500: #c40df2;
+  --tc-600: #9d0ac2;
+  --tc-700: #7e089b;
+  --tc-800: #5e0674;
+  --tc-900: #3f044e;
+  --tc-950: #1f0227;
+  --color-primary-500-rgb: 196, 13, 242;
+
+  --sc-50: #effeec;
+  --sc-100: #d8fccf;
+  --sc-200: #b8faa8;
+  --sc-300: #91f877;
+  --sc-400: #62f53d;
+  --sc-500: #3bf20d;
+  --sc-600: #2fc20a;
+  --sc-700: #269b08;
+  --sc-800: #1c7406;
+  --sc-900: #134e04;
+  --sc-950: #092702;
+}
+
+/* Theme c-h302-s90 */
+:root[data-accent="c-h302-s90"] {
+  --tc-50: #feecfd;
+  --tc-100: #fccffb;
+  --tc-200: #faa8f8;
+  --tc-300: #f877f4;
+  --tc-400: #f53def;
+  --tc-500: #f20deb;
+  --tc-600: #c20abc;
+  --tc-700: #9b0896;
+  --tc-800: #740671;
+  --tc-900: #4e044b;
+  --tc-950: #270226;
+  --color-primary-500-rgb: 242, 13, 235;
+
+  --sc-50: #ecfeec;
+  --sc-100: #cffcd0;
+  --sc-200: #a8faab;
+  --sc-300: #77f87c;
+  --sc-400: #3df543;
+  --sc-500: #0df214;
+  --sc-600: #0ac210;
+  --sc-700: #089b0d;
+  --sc-800: #06740a;
+  --sc-900: #044e07;
+  --sc-950: #022703;
+}
+
+/* Theme c-h317-s90 */
+:root[data-accent="c-h317-s90"] {
+  --tc-50: #feecf9;
+  --tc-100: #fccfef;
+  --tc-200: #faa8e3;
+  --tc-300: #f877d3;
+  --tc-400: #f53dc1;
+  --tc-500: #f20db1;
+  --tc-600: #c20a8e;
+  --tc-700: #9b0871;
+  --tc-800: #740655;
+  --tc-900: #4e0439;
+  --tc-950: #27021c;
+  --color-primary-500-rgb: 242, 13, 177;
+
+  --sc-50: #ecfef1;
+  --sc-100: #cffcdc;
+  --sc-200: #a8fabf;
+  --sc-300: #77f89c;
+  --sc-400: #3df571;
+  --sc-500: #0df24e;
+  --sc-600: #0ac23e;
+  --sc-700: #089b32;
+  --sc-800: #067425;
+  --sc-900: #044e19;
+  --sc-950: #02270c;
+}
+
+/* Theme c-h331-s90 */
+:root[data-accent="c-h331-s90"] {
+  --tc-50: #feecf4;
+  --tc-100: #fccfe5;
+  --tc-200: #faa8d0;
+  --tc-300: #f877b5;
+  --tc-400: #f53d96;
+  --tc-500: #f20d7c;
+  --tc-600: #c20a63;
+  --tc-700: #9b084f;
+  --tc-800: #74063b;
+  --tc-900: #4e0428;
+  --tc-950: #270214;
+  --color-primary-500-rgb: 242, 13, 124;
+
+  --sc-50: #ecfef5;
+  --sc-100: #cffce6;
+  --sc-200: #a8fad2;
+  --sc-300: #77f8ba;
+  --sc-400: #3df59c;
+  --sc-500: #0df283;
+  --sc-600: #0ac269;
+  --sc-700: #089b54;
+  --sc-800: #06743f;
+  --sc-900: #044e2a;
+  --sc-950: #022715;
+}
+
+/* Theme c-h346-s90 */
+:root[data-accent="c-h346-s90"] {
+  --tc-50: #feecf0;
+  --tc-100: #fccfd9;
+  --tc-200: #faa8bb;
+  --tc-300: #f87795;
+  --tc-400: #f53d68;
+  --tc-500: #f20d42;
+  --tc-600: #c20a35;
+  --tc-700: #9b082a;
+  --tc-800: #740620;
+  --tc-900: #4e0415;
+  --tc-950: #27020b;
+  --color-primary-500-rgb: 242, 13, 66;
+
+  --sc-50: #ecfefa;
+  --sc-100: #cffcf2;
+  --sc-200: #a8fae7;
+  --sc-300: #77f8da;
+  --sc-400: #3df5ca;
+  --sc-500: #0df2bd;
+  --sc-600: #0ac297;
+  --sc-700: #089b79;
+  --sc-800: #06745b;
+  --sc-900: #044e3c;
+  --sc-950: #02271e;
+}
+
+/* Theme c-h0-s70 */
+:root[data-accent="c-h0-s70"] {
+  --tc-50: #fceeee;
+  --tc-100: #f7d4d4;
+  --tc-200: #f1b1b1;
+  --tc-300: #ea8686;
+  --tc-400: #e05252;
+  --tc-500: #d92626;
+  --tc-600: #ad1f1f;
+  --tc-700: #8b1818;
+  --tc-800: #681212;
+  --tc-900: #450c0c;
+  --tc-950: #230606;
+  --color-primary-500-rgb: 217, 38, 38;
+
+  --sc-50: #eefcfc;
+  --sc-100: #d4f7f7;
+  --sc-200: #b1f1f1;
+  --sc-300: #86eaea;
+  --sc-400: #52e0e0;
+  --sc-500: #26d9d9;
+  --sc-600: #1fadad;
+  --sc-700: #188b8b;
+  --sc-800: #126868;
+  --sc-900: #0c4545;
+  --sc-950: #062323;
+}
+
+/* Theme c-h14-s70 */
+:root[data-accent="c-h14-s70"] {
+  --tc-50: #fcf1ee;
+  --tc-100: #f7dcd4;
+  --tc-200: #f1c0b1;
+  --tc-300: #ea9d86;
+  --tc-400: #e07352;
+  --tc-500: #d95026;
+  --tc-600: #ad401f;
+  --tc-700: #8b3318;
+  --tc-800: #682612;
+  --tc-900: #451a0c;
+  --tc-950: #230d06;
+  --color-primary-500-rgb: 217, 80, 38;
+
+  --sc-50: #eef9fc;
+  --sc-100: #d4eff7;
+  --sc-200: #b1e2f1;
+  --sc-300: #86d2ea;
+  --sc-400: #52bfe0;
+  --sc-500: #26afd9;
+  --sc-600: #1f8cad;
+  --sc-700: #18708b;
+  --sc-800: #125468;
+  --sc-900: #0c3845;
+  --sc-950: #061c23;
+}
+
+/* Theme c-h29-s70 */
+:root[data-accent="c-h29-s70"] {
+  --tc-50: #fcf5ee;
+  --tc-100: #f7e5d4;
+  --tc-200: #f1d0b1;
+  --tc-300: #eab686;
+  --tc-400: #e09752;
+  --tc-500: #d97d26;
+  --tc-600: #ad641f;
+  --tc-700: #8b5018;
+  --tc-800: #683c12;
+  --tc-900: #45280c;
+  --tc-950: #231406;
+  --color-primary-500-rgb: 217, 125, 38;
+
+  --sc-50: #eef5fc;
+  --sc-100: #d4e6f7;
+  --sc-200: #b1d2f1;
+  --sc-300: #86b9ea;
+  --sc-400: #529be0;
+  --sc-500: #2682d9;
+  --sc-600: #1f68ad;
+  --sc-700: #18548b;
+  --sc-800: #123f68;
+  --sc-900: #0c2a45;
+  --sc-950: #061523;
+}
+
+/* Theme c-h43-s70 */
+:root[data-accent="c-h43-s70"] {
+  --tc-50: #fcf8ee;
+  --tc-100: #f7edd4;
+  --tc-200: #f1dfb1;
+  --tc-300: #eacd86;
+  --tc-400: #e0b852;
+  --tc-500: #d9a626;
+  --tc-600: #ad851f;
+  --tc-700: #8b6a18;
+  --tc-800: #685012;
+  --tc-900: #45350c;
+  --tc-950: #231b06;
+  --color-primary-500-rgb: 217, 166, 38;
+
+  --sc-50: #eef2fc;
+  --sc-100: #d4def7;
+  --sc-200: #b1c3f1;
+  --sc-300: #86a2ea;
+  --sc-400: #527ae0;
+  --sc-500: #2659d9;
+  --sc-600: #1f47ad;
+  --sc-700: #18398b;
+  --sc-800: #122b68;
+  --sc-900: #0c1c45;
+  --sc-950: #060e23;
+}
+
+/* Theme c-h58-s70 */
+:root[data-accent="c-h58-s70"] {
+  --tc-50: #fcfbee;
+  --tc-100: #f7f6d4;
+  --tc-200: #f1efb1;
+  --tc-300: #eae686;
+  --tc-400: #e0dc52;
+  --tc-500: #d9d326;
+  --tc-600: #ada91f;
+  --tc-700: #8b8718;
+  --tc-800: #686512;
+  --tc-900: #45430c;
+  --tc-950: #232206;
+  --color-primary-500-rgb: 217, 211, 38;
+
+  --sc-50: #eeeefc;
+  --sc-100: #d4d5f7;
+  --sc-200: #b1b3f1;
+  --sc-300: #8689ea;
+  --sc-400: #5256e0;
+  --sc-500: #262cd9;
+  --sc-600: #1f23ad;
+  --sc-700: #181c8b;
+  --sc-800: #121568;
+  --sc-900: #0c0e45;
+  --sc-950: #060723;
+}
+
+/* Theme c-h72-s70 */
+:root[data-accent="c-h72-s70"] {
+  --tc-50: #f9fcee;
+  --tc-100: #f0f7d4;
+  --tc-200: #e4f1b1;
+  --tc-300: #d6ea86;
+  --tc-400: #c4e052;
+  --tc-500: #b5d926;
+  --tc-600: #91ad1f;
+  --tc-700: #748b18;
+  --tc-800: #576812;
+  --tc-900: #3a450c;
+  --tc-950: #1d2306;
+  --color-primary-500-rgb: 181, 217, 38;
+
+  --sc-50: #f1eefc;
+  --sc-100: #dbd4f7;
+  --sc-200: #beb1f1;
+  --sc-300: #9a86ea;
+  --sc-400: #6e52e0;
+  --sc-500: #4a26d9;
+  --sc-600: #3b1fad;
+  --sc-700: #2f188b;
+  --sc-800: #231268;
+  --sc-900: #180c45;
+  --sc-950: #0c0623;
+}
+
+/* Theme c-h86-s70 */
+:root[data-accent="c-h86-s70"] {
+  --tc-50: #f6fcee;
+  --tc-100: #e8f7d4;
+  --tc-200: #d5f1b1;
+  --tc-300: #beea86;
+  --tc-400: #a3e052;
+  --tc-500: #8bd926;
+  --tc-600: #70ad1f;
+  --tc-700: #598b18;
+  --tc-800: #436812;
+  --tc-900: #2d450c;
+  --tc-950: #162306;
+  --color-primary-500-rgb: 139, 217, 38;
+
+  --sc-50: #f4eefc;
+  --sc-100: #e3d4f7;
+  --sc-200: #cdb1f1;
+  --sc-300: #b186ea;
+  --sc-400: #8f52e0;
+  --sc-500: #7426d9;
+  --sc-600: #5c1fad;
+  --sc-700: #4a188b;
+  --sc-800: #371268;
+  --sc-900: #250c45;
+  --sc-950: #120623;
+}
+
+/* Theme c-h101-s70 */
+:root[data-accent="c-h101-s70"] {
+  --tc-50: #f2fcee;
+  --tc-100: #dff7d4;
+  --tc-200: #c5f1b1;
+  --tc-300: #a5ea86;
+  --tc-400: #7fe052;
+  --tc-500: #5fd926;
+  --tc-600: #4cad1f;
+  --tc-700: #3d8b18;
+  --tc-800: #2d6812;
+  --tc-900: #1e450c;
+  --tc-950: #0f2306;
+  --color-primary-500-rgb: 95, 217, 38;
+
+  --sc-50: #f7eefc;
+  --sc-100: #ecd4f7;
+  --sc-200: #ddb1f1;
+  --sc-300: #ca86ea;
+  --sc-400: #b352e0;
+  --sc-500: #a026d9;
+  --sc-600: #801fad;
+  --sc-700: #67188b;
+  --sc-800: #4d1268;
+  --sc-900: #330c45;
+  --sc-950: #1a0623;
+}
+
+/* Theme c-h115-s70 */
+:root[data-accent="c-h115-s70"] {
+  --tc-50: #effcee;
+  --tc-100: #d7f7d4;
+  --tc-200: #b6f1b1;
+  --tc-300: #8eea86;
+  --tc-400: #5ee052;
+  --tc-500: #35d926;
+  --tc-600: #2bad1f;
+  --tc-700: #228b18;
+  --tc-800: #1a6812;
+  --tc-900: #11450c;
+  --tc-950: #092306;
+  --color-primary-500-rgb: 53, 217, 38;
+
+  --sc-50: #fbeefc;
+  --sc-100: #f4d4f7;
+  --sc-200: #ecb1f1;
+  --sc-300: #e186ea;
+  --sc-400: #d452e0;
+  --sc-500: #ca26d9;
+  --sc-600: #a11fad;
+  --sc-700: #81188b;
+  --sc-800: #611268;
+  --sc-900: #410c45;
+  --sc-950: #200623;
+}
+
+/* Theme c-h130-s70 */
+:root[data-accent="c-h130-s70"] {
+  --tc-50: #eefcf0;
+  --tc-100: #d4f7da;
+  --tc-200: #b1f1bc;
+  --tc-300: #86ea96;
+  --tc-400: #52e069;
+  --tc-500: #26d944;
+  --tc-600: #1fad36;
+  --tc-700: #188b2c;
+  --tc-800: #126821;
+  --tc-900: #0c4516;
+  --tc-950: #06230b;
+  --color-primary-500-rgb: 38, 217, 68;
+
+  --sc-50: #fceefa;
+  --sc-100: #f7d4f1;
+  --sc-200: #f1b1e7;
+  --sc-300: #ea86d9;
+  --sc-400: #e052c9;
+  --sc-500: #d926bb;
+  --sc-600: #ad1f96;
+  --sc-700: #8b1878;
+  --sc-800: #68125a;
+  --sc-900: #450c3c;
+  --sc-950: #23061e;
+}
+
+/* Theme c-h144-s70 */
+:root[data-accent="c-h144-s70"] {
+  --tc-50: #eefcf3;
+  --tc-100: #d4f7e2;
+  --tc-200: #b1f1cb;
+  --tc-300: #86eaae;
+  --tc-400: #52e08b;
+  --tc-500: #26d96e;
+  --tc-600: #1fad58;
+  --tc-700: #188b46;
+  --tc-800: #126835;
+  --tc-900: #0c4523;
+  --tc-950: #062312;
+  --color-primary-500-rgb: 38, 217, 110;
+
+  --sc-50: #fceef6;
+  --sc-100: #f7d4e9;
+  --sc-200: #f1b1d8;
+  --sc-300: #ea86c2;
+  --sc-400: #e052a7;
+  --sc-500: #d92691;
+  --sc-600: #ad1f74;
+  --sc-700: #8b185d;
+  --sc-800: #681246;
+  --sc-900: #450c2f;
+  --sc-950: #230617;
+}
+
+/* Theme c-h158-s70 */
+:root[data-accent="c-h158-s70"] {
+  --tc-50: #eefcf7;
+  --tc-100: #d4f7ea;
+  --tc-200: #b1f1da;
+  --tc-300: #86eac5;
+  --tc-400: #52e0ac;
+  --tc-500: #26d997;
+  --tc-600: #1fad79;
+  --tc-700: #188b61;
+  --tc-800: #126849;
+  --tc-900: #0c4530;
+  --tc-950: #062318;
+  --color-primary-500-rgb: 38, 217, 151;
+
+  --sc-50: #fceef3;
+  --sc-100: #f7d4e1;
+  --sc-200: #f1b1c9;
+  --sc-300: #ea86aa;
+  --sc-400: #e05286;
+  --sc-500: #d92668;
+  --sc-600: #ad1f53;
+  --sc-700: #8b1842;
+  --sc-800: #681232;
+  --sc-900: #450c21;
+  --sc-950: #230611;
+}
+
+/* Theme c-h173-s70 */
+:root[data-accent="c-h173-s70"] {
+  --tc-50: #eefcfa;
+  --tc-100: #d4f7f3;
+  --tc-200: #b1f1ea;
+  --tc-300: #86eade;
+  --tc-400: #52e0d0;
+  --tc-500: #26d9c4;
+  --tc-600: #1fad9d;
+  --tc-700: #188b7d;
+  --tc-800: #12685e;
+  --tc-900: #0c453f;
+  --tc-950: #06231f;
+  --color-primary-500-rgb: 38, 217, 196;
+
+  --sc-50: #fceeef;
+  --sc-100: #f7d4d8;
+  --sc-200: #f1b1b8;
+  --sc-300: #ea8691;
+  --sc-400: #e05262;
+  --sc-500: #d9263b;
+  --sc-600: #ad1f2f;
+  --sc-700: #8b1826;
+  --sc-800: #68121c;
+  --sc-900: #450c13;
+  --sc-950: #230609;
+}
+
+/* Theme c-h187-s70 */
+:root[data-accent="c-h187-s70"] {
+  --tc-50: #eefafc;
+  --tc-100: #d4f3f7;
+  --tc-200: #b1eaf1;
+  --tc-300: #86deea;
+  --tc-400: #52d0e0;
+  --tc-500: #26c4d9;
+  --tc-600: #1f9dad;
+  --tc-700: #187d8b;
+  --tc-800: #125e68;
+  --tc-900: #0c3f45;
+  --tc-950: #061f23;
+  --color-primary-500-rgb: 38, 196, 217;
+
+  --sc-50: #fcefee;
+  --sc-100: #f7d8d4;
+  --sc-200: #f1b8b1;
+  --sc-300: #ea9186;
+  --sc-400: #e06252;
+  --sc-500: #d93b26;
+  --sc-600: #ad2f1f;
+  --sc-700: #8b2618;
+  --sc-800: #681c12;
+  --sc-900: #45130c;
+  --sc-950: #230906;
+}
+
+/* Theme c-h202-s70 */
+:root[data-accent="c-h202-s70"] {
+  --tc-50: #eef7fc;
+  --tc-100: #d4eaf7;
+  --tc-200: #b1daf1;
+  --tc-300: #86c5ea;
+  --tc-400: #52ace0;
+  --tc-500: #2697d9;
+  --tc-600: #1f79ad;
+  --tc-700: #18618b;
+  --tc-800: #124968;
+  --tc-900: #0c3045;
+  --tc-950: #061823;
+  --color-primary-500-rgb: 38, 151, 217;
+
+  --sc-50: #fcf3ee;
+  --sc-100: #f7e1d4;
+  --sc-200: #f1c9b1;
+  --sc-300: #eaaa86;
+  --sc-400: #e08652;
+  --sc-500: #d96826;
+  --sc-600: #ad531f;
+  --sc-700: #8b4218;
+  --sc-800: #683212;
+  --sc-900: #45210c;
+  --sc-950: #231106;
+}
+
+/* Theme c-h216-s70 */
+:root[data-accent="c-h216-s70"] {
+  --tc-50: #eef3fc;
+  --tc-100: #d4e2f7;
+  --tc-200: #b1cbf1;
+  --tc-300: #86aeea;
+  --tc-400: #528be0;
+  --tc-500: #266ed9;
+  --tc-600: #1f58ad;
+  --tc-700: #18468b;
+  --tc-800: #123568;
+  --tc-900: #0c2345;
+  --tc-950: #061223;
+  --color-primary-500-rgb: 38, 110, 217;
+
+  --sc-50: #fcf6ee;
+  --sc-100: #f7e9d4;
+  --sc-200: #f1d8b1;
+  --sc-300: #eac286;
+  --sc-400: #e0a752;
+  --sc-500: #d99126;
+  --sc-600: #ad741f;
+  --sc-700: #8b5d18;
+  --sc-800: #684612;
+  --sc-900: #452f0c;
+  --sc-950: #231706;
+}
+
+/* Theme c-h230-s70 */
+:root[data-accent="c-h230-s70"] {
+  --tc-50: #eef0fc;
+  --tc-100: #d4daf7;
+  --tc-200: #b1bcf1;
+  --tc-300: #8696ea;
+  --tc-400: #5269e0;
+  --tc-500: #2644d9;
+  --tc-600: #1f36ad;
+  --tc-700: #182c8b;
+  --tc-800: #122168;
+  --tc-900: #0c1645;
+  --tc-950: #060b23;
+  --color-primary-500-rgb: 38, 68, 217;
+
+  --sc-50: #fcfaee;
+  --sc-100: #f7f1d4;
+  --sc-200: #f1e7b1;
+  --sc-300: #ead986;
+  --sc-400: #e0c952;
+  --sc-500: #d9bb26;
+  --sc-600: #ad961f;
+  --sc-700: #8b7818;
+  --sc-800: #685a12;
+  --sc-900: #453c0c;
+  --sc-950: #231e06;
+}
+
+/* Theme c-h245-s70 */
+:root[data-accent="c-h245-s70"] {
+  --tc-50: #efeefc;
+  --tc-100: #d7d4f7;
+  --tc-200: #b6b1f1;
+  --tc-300: #8e86ea;
+  --tc-400: #5d52e0;
+  --tc-500: #3526d9;
+  --tc-600: #2a1fad;
+  --tc-700: #22188b;
+  --tc-800: #191268;
+  --tc-900: #110c45;
+  --tc-950: #080623;
+  --color-primary-500-rgb: 53, 38, 217;
+
+  --sc-50: #fbfcee;
+  --sc-100: #f4f7d4;
+  --sc-200: #ecf1b1;
+  --sc-300: #e1ea86;
+  --sc-400: #d4e052;
+  --sc-500: #cad926;
+  --sc-600: #a2ad1f;
+  --sc-700: #818b18;
+  --sc-800: #616812;
+  --sc-900: #41450c;
+  --sc-950: #202306;
+}
+
+/* Theme c-h259-s70 */
+:root[data-accent="c-h259-s70"] {
+  --tc-50: #f2eefc;
+  --tc-100: #dfd4f7;
+  --tc-200: #c5b1f1;
+  --tc-300: #a586ea;
+  --tc-400: #7f52e0;
+  --tc-500: #5f26d9;
+  --tc-600: #4c1fad;
+  --tc-700: #3d188b;
+  --tc-800: #2d1268;
+  --tc-900: #1e0c45;
+  --tc-950: #0f0623;
+  --color-primary-500-rgb: 95, 38, 217;
+
+  --sc-50: #f7fcee;
+  --sc-100: #ecf7d4;
+  --sc-200: #ddf1b1;
+  --sc-300: #caea86;
+  --sc-400: #b3e052;
+  --sc-500: #a0d926;
+  --sc-600: #80ad1f;
+  --sc-700: #678b18;
+  --sc-800: #4d6812;
+  --sc-900: #33450c;
+  --sc-950: #1a2306;
+}
+
+/* Theme c-h274-s70 */
+:root[data-accent="c-h274-s70"] {
+  --tc-50: #f6eefc;
+  --tc-100: #e8d4f7;
+  --tc-200: #d5b1f1;
+  --tc-300: #be86ea;
+  --tc-400: #a352e0;
+  --tc-500: #8b26d9;
+  --tc-600: #701fad;
+  --tc-700: #59188b;
+  --tc-800: #431268;
+  --tc-900: #2d0c45;
+  --tc-950: #160623;
+  --color-primary-500-rgb: 139, 38, 217;
+
+  --sc-50: #f4fcee;
+  --sc-100: #e3f7d4;
+  --sc-200: #cdf1b1;
+  --sc-300: #b1ea86;
+  --sc-400: #8fe052;
+  --sc-500: #74d926;
+  --sc-600: #5cad1f;
+  --sc-700: #4a8b18;
+  --sc-800: #376812;
+  --sc-900: #25450c;
+  --sc-950: #122306;
+}
+
+/* Theme c-h288-s70 */
+:root[data-accent="c-h288-s70"] {
+  --tc-50: #f9eefc;
+  --tc-100: #f0d4f7;
+  --tc-200: #e4b1f1;
+  --tc-300: #d686ea;
+  --tc-400: #c452e0;
+  --tc-500: #b526d9;
+  --tc-600: #911fad;
+  --tc-700: #74188b;
+  --tc-800: #571268;
+  --tc-900: #3a0c45;
+  --tc-950: #1d0623;
+  --color-primary-500-rgb: 181, 38, 217;
+
+  --sc-50: #f1fcee;
+  --sc-100: #dbf7d4;
+  --sc-200: #bef1b1;
+  --sc-300: #9aea86;
+  --sc-400: #6ee052;
+  --sc-500: #4ad926;
+  --sc-600: #3bad1f;
+  --sc-700: #2f8b18;
+  --sc-800: #236812;
+  --sc-900: #18450c;
+  --sc-950: #0c2306;
+}
+
+/* Theme c-h302-s70 */
+:root[data-accent="c-h302-s70"] {
+  --tc-50: #fceefb;
+  --tc-100: #f7d4f6;
+  --tc-200: #f1b1ef;
+  --tc-300: #ea86e6;
+  --tc-400: #e052dc;
+  --tc-500: #d926d3;
+  --tc-600: #ad1fa9;
+  --tc-700: #8b1887;
+  --tc-800: #681265;
+  --tc-900: #450c43;
+  --tc-950: #230622;
+  --color-primary-500-rgb: 217, 38, 211;
+
+  --sc-50: #eefcee;
+  --sc-100: #d4f7d5;
+  --sc-200: #b1f1b3;
+  --sc-300: #86ea89;
+  --sc-400: #52e056;
+  --sc-500: #26d92c;
+  --sc-600: #1fad23;
+  --sc-700: #188b1c;
+  --sc-800: #126815;
+  --sc-900: #0c450e;
+  --sc-950: #062307;
+}
+
+/* Theme c-h317-s70 */
+:root[data-accent="c-h317-s70"] {
+  --tc-50: #fceef8;
+  --tc-100: #f7d4ed;
+  --tc-200: #f1b1df;
+  --tc-300: #ea86cd;
+  --tc-400: #e052b8;
+  --tc-500: #d926a6;
+  --tc-600: #ad1f85;
+  --tc-700: #8b186a;
+  --tc-800: #681250;
+  --tc-900: #450c35;
+  --tc-950: #23061b;
+  --color-primary-500-rgb: 217, 38, 166;
+
+  --sc-50: #eefcf2;
+  --sc-100: #d4f7de;
+  --sc-200: #b1f1c3;
+  --sc-300: #86eaa2;
+  --sc-400: #52e07a;
+  --sc-500: #26d959;
+  --sc-600: #1fad47;
+  --sc-700: #188b39;
+  --sc-800: #12682b;
+  --sc-900: #0c451c;
+  --sc-950: #06230e;
+}
+
+/* Theme c-h331-s70 */
+:root[data-accent="c-h331-s70"] {
+  --tc-50: #fceef5;
+  --tc-100: #f7d4e5;
+  --tc-200: #f1b1d0;
+  --tc-300: #ea86b6;
+  --tc-400: #e05297;
+  --tc-500: #d9267d;
+  --tc-600: #ad1f64;
+  --tc-700: #8b1850;
+  --tc-800: #68123c;
+  --tc-900: #450c28;
+  --tc-950: #230614;
+  --color-primary-500-rgb: 217, 38, 125;
+
+  --sc-50: #eefcf5;
+  --sc-100: #d4f7e6;
+  --sc-200: #b1f1d2;
+  --sc-300: #86eab9;
+  --sc-400: #52e09b;
+  --sc-500: #26d982;
+  --sc-600: #1fad68;
+  --sc-700: #188b54;
+  --sc-800: #12683f;
+  --sc-900: #0c452a;
+  --sc-950: #062315;
+}
+
+/* Theme c-h346-s70 */
+:root[data-accent="c-h346-s70"] {
+  --tc-50: #fceef1;
+  --tc-100: #f7d4dc;
+  --tc-200: #f1b1c0;
+  --tc-300: #ea869d;
+  --tc-400: #e05273;
+  --tc-500: #d92650;
+  --tc-600: #ad1f40;
+  --tc-700: #8b1833;
+  --tc-800: #681226;
+  --tc-900: #450c1a;
+  --tc-950: #23060d;
+  --color-primary-500-rgb: 217, 38, 80;
+
+  --sc-50: #eefcf9;
+  --sc-100: #d4f7ef;
+  --sc-200: #b1f1e2;
+  --sc-300: #86ead2;
+  --sc-400: #52e0bf;
+  --sc-500: #26d9af;
+  --sc-600: #1fad8c;
+  --sc-700: #188b70;
+  --sc-800: #126854;
+  --sc-900: #0c4538;
+  --sc-950: #06231c;
+}
+
+/* Theme c-h0-s50 */
+:root[data-accent="c-h0-s50"] {
+  --tc-50: #faf0f0;
+  --tc-100: #f2d9d9;
+  --tc-200: #e8baba;
+  --tc-300: #db9494;
+  --tc-400: #cc6666;
+  --tc-500: #bf4040;
+  --tc-600: #993333;
+  --tc-700: #7a2929;
+  --tc-800: #5c1f1f;
+  --tc-900: #3d1414;
+  --tc-950: #1f0a0a;
+  --color-primary-500-rgb: 191, 64, 64;
+
+  --sc-50: #f0fafa;
+  --sc-100: #d9f2f2;
+  --sc-200: #bae8e8;
+  --sc-300: #94dbdb;
+  --sc-400: #66cccc;
+  --sc-500: #40bfbf;
+  --sc-600: #339999;
+  --sc-700: #297a7a;
+  --sc-800: #1f5c5c;
+  --sc-900: #143d3d;
+  --sc-950: #0a1f1f;
+}
+
+/* Theme c-h14-s50 */
+:root[data-accent="c-h14-s50"] {
+  --tc-50: #faf2f0;
+  --tc-100: #f2dfd9;
+  --tc-200: #e8c5ba;
+  --tc-300: #dba594;
+  --tc-400: #cc7e66;
+  --tc-500: #bf5e40;
+  --tc-600: #994b33;
+  --tc-700: #7a3c29;
+  --tc-800: #5c2d1f;
+  --tc-900: #3d1e14;
+  --tc-950: #1f0f0a;
+  --color-primary-500-rgb: 191, 94, 64;
+
+  --sc-50: #f0f8fa;
+  --sc-100: #d9ecf2;
+  --sc-200: #badde8;
+  --sc-300: #94cbdb;
+  --sc-400: #66b4cc;
+  --sc-500: #40a2bf;
+  --sc-600: #338199;
+  --sc-700: #29677a;
+  --sc-800: #1f4e5c;
+  --sc-900: #14343d;
+  --sc-950: #0a1a1f;
+}
+
+/* Theme c-h29-s50 */
+:root[data-accent="c-h29-s50"] {
+  --tc-50: #faf5f0;
+  --tc-100: #f2e5d9;
+  --tc-200: #e8d0ba;
+  --tc-300: #dbb694;
+  --tc-400: #cc9766;
+  --tc-500: #bf7d40;
+  --tc-600: #996433;
+  --tc-700: #7a5029;
+  --tc-800: #5c3c1f;
+  --tc-900: #3d2814;
+  --tc-950: #1f140a;
+  --color-primary-500-rgb: 191, 125, 64;
+
+  --sc-50: #f0f5fa;
+  --sc-100: #d9e6f2;
+  --sc-200: #bad2e8;
+  --sc-300: #94b9db;
+  --sc-400: #669bcc;
+  --sc-500: #4082bf;
+  --sc-600: #336899;
+  --sc-700: #29537a;
+  --sc-800: #1f3e5c;
+  --sc-900: #14293d;
+  --sc-950: #0a151f;
+}
+
+/* Theme c-h43-s50 */
+:root[data-accent="c-h43-s50"] {
+  --tc-50: #faf7f0;
+  --tc-100: #f2ebd9;
+  --tc-200: #e8dbba;
+  --tc-300: #dbc794;
+  --tc-400: #ccaf66;
+  --tc-500: #bf9b40;
+  --tc-600: #997c33;
+  --tc-700: #7a6329;
+  --tc-800: #5c4a1f;
+  --tc-900: #3d3214;
+  --tc-950: #1f190a;
+  --color-primary-500-rgb: 191, 155, 64;
+
+  --sc-50: #f0f3fa;
+  --sc-100: #d9e0f2;
+  --sc-200: #bac7e8;
+  --sc-300: #94a8db;
+  --sc-400: #6683cc;
+  --sc-500: #4064bf;
+  --sc-600: #335099;
+  --sc-700: #29407a;
+  --sc-800: #1f305c;
+  --sc-900: #14203d;
+  --sc-950: #0a101f;
+}
+
+/* Theme c-h58-s50 */
+:root[data-accent="c-h58-s50"] {
+  --tc-50: #fafaf0;
+  --tc-100: #f2f1d9;
+  --tc-200: #e8e7ba;
+  --tc-300: #dbd994;
+  --tc-400: #ccc966;
+  --tc-500: #bfbb40;
+  --tc-600: #999633;
+  --tc-700: #7a7829;
+  --tc-800: #5c5a1f;
+  --tc-900: #3d3c14;
+  --tc-950: #1f1e0a;
+  --color-primary-500-rgb: 191, 187, 64;
+
+  --sc-50: #f0f0fa;
+  --sc-100: #d9daf2;
+  --sc-200: #babce8;
+  --sc-300: #9496db;
+  --sc-400: #6669cc;
+  --sc-500: #4044bf;
+  --sc-600: #333699;
+  --sc-700: #292c7a;
+  --sc-800: #1f215c;
+  --sc-900: #14163d;
+  --sc-950: #0a0b1f;
+}
+
+/* Theme c-h72-s50 */
+:root[data-accent="c-h72-s50"] {
+  --tc-50: #f8faf0;
+  --tc-100: #edf2d9;
+  --tc-200: #dfe8ba;
+  --tc-300: #cddb94;
+  --tc-400: #b8cc66;
+  --tc-500: #a6bf40;
+  --tc-600: #859933;
+  --tc-700: #6a7a29;
+  --tc-800: #505c1f;
+  --tc-900: #353d14;
+  --tc-950: #1b1f0a;
+  --color-primary-500-rgb: 166, 191, 64;
+
+  --sc-50: #f2f0fa;
+  --sc-100: #ded9f2;
+  --sc-200: #c3bae8;
+  --sc-300: #a294db;
+  --sc-400: #7a66cc;
+  --sc-500: #5940bf;
+  --sc-600: #473399;
+  --sc-700: #39297a;
+  --sc-800: #2b1f5c;
+  --sc-900: #1d143d;
+  --sc-950: #0e0a1f;
+}
+
+/* Theme c-h86-s50 */
+:root[data-accent="c-h86-s50"] {
+  --tc-50: #f5faf0;
+  --tc-100: #e7f2d9;
+  --tc-200: #d4e8ba;
+  --tc-300: #bcdb94;
+  --tc-400: #a0cc66;
+  --tc-500: #88bf40;
+  --tc-600: #6d9933;
+  --tc-700: #577a29;
+  --tc-800: #415c1f;
+  --tc-900: #2c3d14;
+  --tc-950: #161f0a;
+  --color-primary-500-rgb: 136, 191, 64;
+
+  --sc-50: #f4f0fa;
+  --sc-100: #e4d9f2;
+  --sc-200: #cebae8;
+  --sc-300: #b394db;
+  --sc-400: #9266cc;
+  --sc-500: #7740bf;
+  --sc-600: #5f3399;
+  --sc-700: #4c297a;
+  --sc-800: #391f5c;
+  --sc-900: #26143d;
+  --sc-950: #130a1f;
+}
+
+/* Theme c-h101-s50 */
+:root[data-accent="c-h101-s50"] {
+  --tc-50: #f3faf0;
+  --tc-100: #e1f2d9;
+  --tc-200: #c9e8ba;
+  --tc-300: #abdb94;
+  --tc-400: #86cc66;
+  --tc-500: #68bf40;
+  --tc-600: #539933;
+  --tc-700: #437a29;
+  --tc-800: #325c1f;
+  --tc-900: #213d14;
+  --tc-950: #111f0a;
+  --color-primary-500-rgb: 104, 191, 64;
+
+  --sc-50: #f7f0fa;
+  --sc-100: #ead9f2;
+  --sc-200: #dabae8;
+  --sc-300: #c594db;
+  --sc-400: #ac66cc;
+  --sc-500: #9740bf;
+  --sc-600: #793399;
+  --sc-700: #61297a;
+  --sc-800: #481f5c;
+  --sc-900: #30143d;
+  --sc-950: #180a1f;
+}
+
+/* Theme c-h115-s50 */
+:root[data-accent="c-h115-s50"] {
+  --tc-50: #f1faf0;
+  --tc-100: #dbf2d9;
+  --tc-200: #bee8ba;
+  --tc-300: #9adb94;
+  --tc-400: #6fcc66;
+  --tc-500: #4abf40;
+  --tc-600: #3c9933;
+  --tc-700: #307a29;
+  --tc-800: #245c1f;
+  --tc-900: #183d14;
+  --tc-950: #0c1f0a;
+  --color-primary-500-rgb: 74, 191, 64;
+
+  --sc-50: #f9f0fa;
+  --sc-100: #f0d9f2;
+  --sc-200: #e4bae8;
+  --sc-300: #d594db;
+  --sc-400: #c366cc;
+  --sc-500: #b540bf;
+  --sc-600: #903399;
+  --sc-700: #74297a;
+  --sc-800: #571f5c;
+  --sc-900: #3a143d;
+  --sc-950: #1d0a1f;
+}
+
+/* Theme c-h130-s50 */
+:root[data-accent="c-h130-s50"] {
+  --tc-50: #f0faf1;
+  --tc-100: #d9f2dd;
+  --tc-200: #bae8c2;
+  --tc-300: #94dba0;
+  --tc-400: #66cc77;
+  --tc-500: #40bf55;
+  --tc-600: #339944;
+  --tc-700: #297a36;
+  --tc-800: #1f5c29;
+  --tc-900: #143d1b;
+  --tc-950: #0a1f0e;
+  --color-primary-500-rgb: 64, 191, 85;
+
+  --sc-50: #faf0f8;
+  --sc-100: #f2d9ee;
+  --sc-200: #e8bae0;
+  --sc-300: #db94cf;
+  --sc-400: #cc66bb;
+  --sc-500: #bf40aa;
+  --sc-600: #993388;
+  --sc-700: #7a296d;
+  --sc-800: #5c1f52;
+  --sc-900: #3d1436;
+  --sc-950: #1f0a1b;
+}
+
+/* Theme c-h144-s50 */
+:root[data-accent="c-h144-s50"] {
+  --tc-50: #f0faf4;
+  --tc-100: #d9f2e3;
+  --tc-200: #bae8cd;
+  --tc-300: #94dbb0;
+  --tc-400: #66cc8f;
+  --tc-500: #40bf73;
+  --tc-600: #33995c;
+  --tc-700: #297a49;
+  --tc-800: #1f5c37;
+  --tc-900: #143d25;
+  --tc-950: #0a1f12;
+  --color-primary-500-rgb: 64, 191, 115;
+
+  --sc-50: #faf0f6;
+  --sc-100: #f2d9e8;
+  --sc-200: #e8bad6;
+  --sc-300: #db94bf;
+  --sc-400: #cc66a3;
+  --sc-500: #bf408c;
+  --sc-600: #993370;
+  --sc-700: #7a295a;
+  --sc-800: #5c1f43;
+  --sc-900: #3d142d;
+  --sc-950: #1f0a16;
+}
+
+/* Theme c-h158-s50 */
+:root[data-accent="c-h158-s50"] {
+  --tc-50: #f0faf6;
+  --tc-100: #d9f2e9;
+  --tc-200: #bae8d7;
+  --tc-300: #94dbc1;
+  --tc-400: #66cca7;
+  --tc-500: #40bf91;
+  --tc-600: #339974;
+  --tc-700: #297a5c;
+  --tc-800: #1f5c45;
+  --tc-900: #143d2e;
+  --tc-950: #0a1f17;
+  --color-primary-500-rgb: 64, 191, 145;
+
+  --sc-50: #faf0f3;
+  --sc-100: #f2d9e2;
+  --sc-200: #e8bacb;
+  --sc-300: #db94ae;
+  --sc-400: #cc668b;
+  --sc-500: #bf406e;
+  --sc-600: #993358;
+  --sc-700: #7a2947;
+  --sc-800: #5c1f35;
+  --sc-900: #3d1423;
+  --sc-950: #1f0a12;
+}
+
+/* Theme c-h173-s50 */
+:root[data-accent="c-h173-s50"] {
+  --tc-50: #f0faf9;
+  --tc-100: #d9f2ef;
+  --tc-200: #bae8e3;
+  --tc-300: #94dbd3;
+  --tc-400: #66ccc0;
+  --tc-500: #40bfb0;
+  --tc-600: #33998d;
+  --tc-700: #297a71;
+  --tc-800: #1f5c55;
+  --tc-900: #143d38;
+  --tc-950: #0a1f1c;
+  --color-primary-500-rgb: 64, 191, 176;
+
+  --sc-50: #faf0f1;
+  --sc-100: #f2d9dc;
+  --sc-200: #e8bac0;
+  --sc-300: #db949c;
+  --sc-400: #cc6672;
+  --sc-500: #bf404f;
+  --sc-600: #99333f;
+  --sc-700: #7a2932;
+  --sc-800: #5c1f26;
+  --sc-900: #3d1419;
+  --sc-950: #1f0a0d;
+}
+
+/* Theme c-h187-s50 */
+:root[data-accent="c-h187-s50"] {
+  --tc-50: #f0f9fa;
+  --tc-100: #d9eff2;
+  --tc-200: #bae3e8;
+  --tc-300: #94d3db;
+  --tc-400: #66c0cc;
+  --tc-500: #40b0bf;
+  --tc-600: #338d99;
+  --tc-700: #29717a;
+  --tc-800: #1f555c;
+  --tc-900: #14383d;
+  --tc-950: #0a1c1f;
+  --color-primary-500-rgb: 64, 176, 191;
+
+  --sc-50: #faf1f0;
+  --sc-100: #f2dcd9;
+  --sc-200: #e8c0ba;
+  --sc-300: #db9c94;
+  --sc-400: #cc7266;
+  --sc-500: #bf4f40;
+  --sc-600: #993f33;
+  --sc-700: #7a3229;
+  --sc-800: #5c261f;
+  --sc-900: #3d1914;
+  --sc-950: #1f0d0a;
+}
+
+/* Theme c-h202-s50 */
+:root[data-accent="c-h202-s50"] {
+  --tc-50: #f0f6fa;
+  --tc-100: #d9e9f2;
+  --tc-200: #bad7e8;
+  --tc-300: #94c1db;
+  --tc-400: #66a7cc;
+  --tc-500: #4090bf;
+  --tc-600: #337499;
+  --tc-700: #295c7a;
+  --tc-800: #1f455c;
+  --tc-900: #142e3d;
+  --tc-950: #0a171f;
+  --color-primary-500-rgb: 64, 144, 191;
+
+  --sc-50: #faf3f0;
+  --sc-100: #f2e2d9;
+  --sc-200: #e8cbba;
+  --sc-300: #dbae94;
+  --sc-400: #cc8b66;
+  --sc-500: #bf6f40;
+  --sc-600: #995833;
+  --sc-700: #7a4729;
+  --sc-800: #5c351f;
+  --sc-900: #3d2314;
+  --sc-950: #1f120a;
+}
+
+/* Theme c-h216-s50 */
+:root[data-accent="c-h216-s50"] {
+  --tc-50: #f0f4fa;
+  --tc-100: #d9e3f2;
+  --tc-200: #bacde8;
+  --tc-300: #94b0db;
+  --tc-400: #668fcc;
+  --tc-500: #4073bf;
+  --tc-600: #335c99;
+  --tc-700: #29497a;
+  --tc-800: #1f375c;
+  --tc-900: #14253d;
+  --tc-950: #0a121f;
+  --color-primary-500-rgb: 64, 115, 191;
+
+  --sc-50: #faf6f0;
+  --sc-100: #f2e8d9;
+  --sc-200: #e8d6ba;
+  --sc-300: #dbbf94;
+  --sc-400: #cca366;
+  --sc-500: #bf8c40;
+  --sc-600: #997033;
+  --sc-700: #7a5a29;
+  --sc-800: #5c431f;
+  --sc-900: #3d2d14;
+  --sc-950: #1f160a;
+}
+
+/* Theme c-h230-s50 */
+:root[data-accent="c-h230-s50"] {
+  --tc-50: #f0f1fa;
+  --tc-100: #d9ddf2;
+  --tc-200: #bac2e8;
+  --tc-300: #94a0db;
+  --tc-400: #6677cc;
+  --tc-500: #4055bf;
+  --tc-600: #334499;
+  --tc-700: #29367a;
+  --tc-800: #1f295c;
+  --tc-900: #141b3d;
+  --tc-950: #0a0e1f;
+  --color-primary-500-rgb: 64, 85, 191;
+
+  --sc-50: #faf8f0;
+  --sc-100: #f2eed9;
+  --sc-200: #e8e0ba;
+  --sc-300: #dbcf94;
+  --sc-400: #ccbb66;
+  --sc-500: #bfaa40;
+  --sc-600: #998833;
+  --sc-700: #7a6d29;
+  --sc-800: #5c521f;
+  --sc-900: #3d3614;
+  --sc-950: #1f1b0a;
+}
+
+/* Theme c-h245-s50 */
+:root[data-accent="c-h245-s50"] {
+  --tc-50: #f1f0fa;
+  --tc-100: #dbd9f2;
+  --tc-200: #bebae8;
+  --tc-300: #9a94db;
+  --tc-400: #6e66cc;
+  --tc-500: #4a40bf;
+  --tc-600: #3b3399;
+  --tc-700: #30297a;
+  --tc-800: #241f5c;
+  --tc-900: #18143d;
+  --tc-950: #0c0a1f;
+  --color-primary-500-rgb: 74, 64, 191;
+
+  --sc-50: #f9faf0;
+  --sc-100: #f0f2d9;
+  --sc-200: #e4e8ba;
+  --sc-300: #d5db94;
+  --sc-400: #c4cc66;
+  --sc-500: #b5bf40;
+  --sc-600: #919933;
+  --sc-700: #747a29;
+  --sc-800: #575c1f;
+  --sc-900: #3a3d14;
+  --sc-950: #1d1f0a;
+}
+
+/* Theme c-h259-s50 */
+:root[data-accent="c-h259-s50"] {
+  --tc-50: #f3f0fa;
+  --tc-100: #e1d9f2;
+  --tc-200: #c9bae8;
+  --tc-300: #ab94db;
+  --tc-400: #8666cc;
+  --tc-500: #6840bf;
+  --tc-600: #533399;
+  --tc-700: #43297a;
+  --tc-800: #321f5c;
+  --tc-900: #21143d;
+  --tc-950: #110a1f;
+  --color-primary-500-rgb: 104, 64, 191;
+
+  --sc-50: #f7faf0;
+  --sc-100: #eaf2d9;
+  --sc-200: #dae8ba;
+  --sc-300: #c5db94;
+  --sc-400: #accc66;
+  --sc-500: #97bf40;
+  --sc-600: #799933;
+  --sc-700: #617a29;
+  --sc-800: #485c1f;
+  --sc-900: #303d14;
+  --sc-950: #181f0a;
+}
+
+/* Theme c-h274-s50 */
+:root[data-accent="c-h274-s50"] {
+  --tc-50: #f5f0fa;
+  --tc-100: #e7d9f2;
+  --tc-200: #d4bae8;
+  --tc-300: #bc94db;
+  --tc-400: #a066cc;
+  --tc-500: #8840bf;
+  --tc-600: #6d3399;
+  --tc-700: #57297a;
+  --tc-800: #411f5c;
+  --tc-900: #2c143d;
+  --tc-950: #160a1f;
+  --color-primary-500-rgb: 136, 64, 191;
+
+  --sc-50: #f4faf0;
+  --sc-100: #e4f2d9;
+  --sc-200: #cee8ba;
+  --sc-300: #b3db94;
+  --sc-400: #92cc66;
+  --sc-500: #77bf40;
+  --sc-600: #5f9933;
+  --sc-700: #4c7a29;
+  --sc-800: #395c1f;
+  --sc-900: #263d14;
+  --sc-950: #131f0a;
+}
+
+/* Theme c-h288-s50 */
+:root[data-accent="c-h288-s50"] {
+  --tc-50: #f8f0fa;
+  --tc-100: #edd9f2;
+  --tc-200: #dfbae8;
+  --tc-300: #cd94db;
+  --tc-400: #b866cc;
+  --tc-500: #a640bf;
+  --tc-600: #853399;
+  --tc-700: #6a297a;
+  --tc-800: #501f5c;
+  --tc-900: #35143d;
+  --tc-950: #1b0a1f;
+  --color-primary-500-rgb: 166, 64, 191;
+
+  --sc-50: #f2faf0;
+  --sc-100: #def2d9;
+  --sc-200: #c3e8ba;
+  --sc-300: #a2db94;
+  --sc-400: #7acc66;
+  --sc-500: #59bf40;
+  --sc-600: #479933;
+  --sc-700: #397a29;
+  --sc-800: #2b5c1f;
+  --sc-900: #1d3d14;
+  --sc-950: #0e1f0a;
+}
+
+/* Theme c-h302-s50 */
+:root[data-accent="c-h302-s50"] {
+  --tc-50: #faf0fa;
+  --tc-100: #f2d9f1;
+  --tc-200: #e8bae7;
+  --tc-300: #db94d9;
+  --tc-400: #cc66c9;
+  --tc-500: #bf40bb;
+  --tc-600: #993396;
+  --tc-700: #7a2978;
+  --tc-800: #5c1f5a;
+  --tc-900: #3d143c;
+  --tc-950: #1f0a1e;
+  --color-primary-500-rgb: 191, 64, 187;
+
+  --sc-50: #f0faf0;
+  --sc-100: #d9f2da;
+  --sc-200: #bae8bc;
+  --sc-300: #94db96;
+  --sc-400: #66cc69;
+  --sc-500: #40bf44;
+  --sc-600: #339936;
+  --sc-700: #297a2c;
+  --sc-800: #1f5c21;
+  --sc-900: #143d16;
+  --sc-950: #0a1f0b;
+}
+
+/* Theme c-h317-s50 */
+:root[data-accent="c-h317-s50"] {
+  --tc-50: #faf0f7;
+  --tc-100: #f2d9eb;
+  --tc-200: #e8badb;
+  --tc-300: #db94c7;
+  --tc-400: #cc66af;
+  --tc-500: #bf409b;
+  --tc-600: #99337c;
+  --tc-700: #7a2963;
+  --tc-800: #5c1f4a;
+  --tc-900: #3d1432;
+  --tc-950: #1f0a19;
+  --color-primary-500-rgb: 191, 64, 155;
+
+  --sc-50: #f0faf3;
+  --sc-100: #d9f2e0;
+  --sc-200: #bae8c7;
+  --sc-300: #94dba8;
+  --sc-400: #66cc83;
+  --sc-500: #40bf64;
+  --sc-600: #339950;
+  --sc-700: #297a40;
+  --sc-800: #1f5c30;
+  --sc-900: #143d20;
+  --sc-950: #0a1f10;
+}
+
+/* Theme c-h331-s50 */
+:root[data-accent="c-h331-s50"] {
+  --tc-50: #faf0f5;
+  --tc-100: #f2d9e5;
+  --tc-200: #e8bad0;
+  --tc-300: #db94b6;
+  --tc-400: #cc6697;
+  --tc-500: #bf407d;
+  --tc-600: #993364;
+  --tc-700: #7a2950;
+  --tc-800: #5c1f3c;
+  --tc-900: #3d1428;
+  --tc-950: #1f0a14;
+  --color-primary-500-rgb: 191, 64, 125;
+
+  --sc-50: #f0faf5;
+  --sc-100: #d9f2e6;
+  --sc-200: #bae8d2;
+  --sc-300: #94dbb9;
+  --sc-400: #66cc9b;
+  --sc-500: #40bf82;
+  --sc-600: #339968;
+  --sc-700: #297a53;
+  --sc-800: #1f5c3e;
+  --sc-900: #143d29;
+  --sc-950: #0a1f15;
+}
+
+/* Theme c-h346-s50 */
+:root[data-accent="c-h346-s50"] {
+  --tc-50: #faf0f2;
+  --tc-100: #f2d9df;
+  --tc-200: #e8bac5;
+  --tc-300: #db94a5;
+  --tc-400: #cc667e;
+  --tc-500: #bf405d;
+  --tc-600: #99334b;
+  --tc-700: #7a293c;
+  --tc-800: #5c1f2d;
+  --tc-900: #3d141e;
+  --tc-950: #1f0a0f;
+  --color-primary-500-rgb: 191, 64, 93;
+
+  --sc-50: #f0faf8;
+  --sc-100: #d9f2ec;
+  --sc-200: #bae8dd;
+  --sc-300: #94dbcb;
+  --sc-400: #66ccb4;
+  --sc-500: #40bfa2;
+  --sc-600: #339981;
+  --sc-700: #297a67;
+  --sc-800: #1f5c4e;
+  --sc-900: #143d34;
+  --sc-950: #0a1f1a;
+}
+
+/* Theme c-h0-s30 */
+:root[data-accent="c-h0-s30"] {
+  --tc-50: #f8f2f2;
+  --tc-100: #eddede;
+  --tc-200: #dfc3c3;
+  --tc-300: #cda2a2;
+  --tc-400: #b87a7a;
+  --tc-500: #a65959;
+  --tc-600: #854747;
+  --tc-700: #6a3939;
+  --tc-800: #502b2b;
+  --tc-900: #351d1d;
+  --tc-950: #1b0e0e;
+  --color-primary-500-rgb: 166, 89, 89;
+
+  --sc-50: #f2f8f8;
+  --sc-100: #deeded;
+  --sc-200: #c3dfdf;
+  --sc-300: #a2cdcd;
+  --sc-400: #7ab8b8;
+  --sc-500: #59a6a6;
+  --sc-600: #478585;
+  --sc-700: #396a6a;
+  --sc-800: #2b5050;
+  --sc-900: #1d3535;
+  --sc-950: #0e1b1b;
+}
+
+/* Theme c-h14-s30 */
+:root[data-accent="c-h14-s30"] {
+  --tc-50: #f8f3f2;
+  --tc-100: #ede1de;
+  --tc-200: #dfcac3;
+  --tc-300: #cdaca2;
+  --tc-400: #b8897a;
+  --tc-500: #a66b59;
+  --tc-600: #855647;
+  --tc-700: #6a4539;
+  --tc-800: #50332b;
+  --tc-900: #35221d;
+  --tc-950: #1b110e;
+  --color-primary-500-rgb: 166, 107, 89;
+
+  --sc-50: #f2f6f8;
+  --sc-100: #deeaed;
+  --sc-200: #c3d8df;
+  --sc-300: #a2c3cd;
+  --sc-400: #7aa9b8;
+  --sc-500: #5994a6;
+  --sc-600: #477685;
+  --sc-700: #395f6a;
+  --sc-800: #2b4750;
+  --sc-900: #1d2f35;
+  --sc-950: #0e181b;
+}
+
+/* Theme c-h29-s30 */
+:root[data-accent="c-h29-s30"] {
+  --tc-50: #f8f5f2;
+  --tc-100: #ede5de;
+  --tc-200: #dfd1c3;
+  --tc-300: #cdb7a2;
+  --tc-400: #b8987a;
+  --tc-500: #a67e59;
+  --tc-600: #856547;
+  --tc-700: #6a5139;
+  --tc-800: #503d2b;
+  --tc-900: #35281d;
+  --tc-950: #1b140e;
+  --color-primary-500-rgb: 166, 126, 89;
+
+  --sc-50: #f2f5f8;
+  --sc-100: #dee6ed;
+  --sc-200: #c3d2df;
+  --sc-300: #a2b8cd;
+  --sc-400: #7a9ab8;
+  --sc-500: #5981a6;
+  --sc-600: #476785;
+  --sc-700: #39526a;
+  --sc-800: #2b3e50;
+  --sc-900: #1d2935;
+  --sc-950: #0e151b;
+}
+
+/* Theme c-h43-s30 */
+:root[data-accent="c-h43-s30"] {
+  --tc-50: #f8f6f2;
+  --tc-100: #ede9de;
+  --tc-200: #dfd7c3;
+  --tc-300: #cdc1a2;
+  --tc-400: #b8a67a;
+  --tc-500: #a69059;
+  --tc-600: #857347;
+  --tc-700: #6a5c39;
+  --tc-800: #50452b;
+  --tc-900: #352e1d;
+  --tc-950: #1b170e;
+  --color-primary-500-rgb: 166, 144, 89;
+
+  --sc-50: #f2f3f8;
+  --sc-100: #dee2ed;
+  --sc-200: #c3cbdf;
+  --sc-300: #a2aecd;
+  --sc-400: #7a8cb8;
+  --sc-500: #596fa6;
+  --sc-600: #475985;
+  --sc-700: #39476a;
+  --sc-800: #2b3550;
+  --sc-900: #1d2335;
+  --sc-950: #0e121b;
+}
+
+/* Theme c-h58-s30 */
+:root[data-accent="c-h58-s30"] {
+  --tc-50: #f8f8f2;
+  --tc-100: #ededde;
+  --tc-200: #dfdec3;
+  --tc-300: #cdcca2;
+  --tc-400: #b8b67a;
+  --tc-500: #a6a359;
+  --tc-600: #858347;
+  --tc-700: #6a6839;
+  --tc-800: #504e2b;
+  --tc-900: #35341d;
+  --tc-950: #1b1a0e;
+  --color-primary-500-rgb: 166, 163, 89;
+
+  --sc-50: #f2f2f8;
+  --sc-100: #dedeed;
+  --sc-200: #c3c4df;
+  --sc-300: #a2a4cd;
+  --sc-400: #7a7cb8;
+  --sc-500: #595ca6;
+  --sc-600: #474985;
+  --sc-700: #393b6a;
+  --sc-800: #2b2c50;
+  --sc-900: #1d1d35;
+  --sc-950: #0e0f1b;
+}
+
+/* Theme c-h72-s30 */
+:root[data-accent="c-h72-s30"] {
+  --tc-50: #f7f8f2;
+  --tc-100: #eaedde;
+  --tc-200: #d9dfc3;
+  --tc-300: #c4cda2;
+  --tc-400: #abb87a;
+  --tc-500: #96a659;
+  --tc-600: #788547;
+  --tc-700: #606a39;
+  --tc-800: #48502b;
+  --tc-900: #30351d;
+  --tc-950: #181b0e;
+  --color-primary-500-rgb: 150, 166, 89;
+
+  --sc-50: #f3f2f8;
+  --sc-100: #e1deed;
+  --sc-200: #c9c3df;
+  --sc-300: #aba2cd;
+  --sc-400: #877ab8;
+  --sc-500: #6959a6;
+  --sc-600: #544785;
+  --sc-700: #43396a;
+  --sc-800: #322b50;
+  --sc-900: #211d35;
+  --sc-950: #110e1b;
+}
+
+/* Theme c-h86-s30 */
+:root[data-accent="c-h86-s30"] {
+  --tc-50: #f5f8f2;
+  --tc-100: #e7edde;
+  --tc-200: #d3dfc3;
+  --tc-300: #bacda2;
+  --tc-400: #9db87a;
+  --tc-500: #85a659;
+  --tc-600: #6a8547;
+  --tc-700: #556a39;
+  --tc-800: #40502b;
+  --tc-900: #2a351d;
+  --tc-950: #151b0e;
+  --color-primary-500-rgb: 133, 166, 89;
+
+  --sc-50: #f4f2f8;
+  --sc-100: #e4deed;
+  --sc-200: #cfc3df;
+  --sc-300: #b5a2cd;
+  --sc-400: #957ab8;
+  --sc-500: #7a59a6;
+  --sc-600: #624785;
+  --sc-700: #4e396a;
+  --sc-800: #3b2b50;
+  --sc-900: #271d35;
+  --sc-950: #140e1b;
+}
+
+/* Theme c-h101-s30 */
+:root[data-accent="c-h101-s30"] {
+  --tc-50: #f4f8f2;
+  --tc-100: #e3edde;
+  --tc-200: #ccdfc3;
+  --tc-300: #b0cda2;
+  --tc-400: #8eb87a;
+  --tc-500: #71a659;
+  --tc-600: #5b8547;
+  --tc-700: #496a39;
+  --tc-800: #36502b;
+  --tc-900: #24351d;
+  --tc-950: #121b0e;
+  --color-primary-500-rgb: 113, 166, 89;
+
+  --sc-50: #f6f2f8;
+  --sc-100: #e8deed;
+  --sc-200: #d6c3df;
+  --sc-300: #bfa2cd;
+  --sc-400: #a47ab8;
+  --sc-500: #8e59a6;
+  --sc-600: #714785;
+  --sc-700: #5b396a;
+  --sc-800: #442b50;
+  --sc-900: #2d1d35;
+  --sc-950: #170e1b;
+}
+
+/* Theme c-h115-s30 */
+:root[data-accent="c-h115-s30"] {
+  --tc-50: #f2f8f2;
+  --tc-100: #dfedde;
+  --tc-200: #c6dfc3;
+  --tc-300: #a6cda2;
+  --tc-400: #80b87a;
+  --tc-500: #60a659;
+  --tc-600: #4d8547;
+  --tc-700: #3d6a39;
+  --tc-800: #2e502b;
+  --tc-900: #1f351d;
+  --tc-950: #0f1b0e;
+  --color-primary-500-rgb: 96, 166, 89;
+
+  --sc-50: #f7f2f8;
+  --sc-100: #ecdeed;
+  --sc-200: #ddc3df;
+  --sc-300: #c9a2cd;
+  --sc-400: #b27ab8;
+  --sc-500: #9f59a6;
+  --sc-600: #7f4785;
+  --sc-700: #66396a;
+  --sc-800: #4c2b50;
+  --sc-900: #331d35;
+  --sc-950: #190e1b;
+}
+
+/* Theme c-h130-s30 */
+:root[data-accent="c-h130-s30"] {
+  --tc-50: #f2f8f3;
+  --tc-100: #deede0;
+  --tc-200: #c3dfc8;
+  --tc-300: #a2cda9;
+  --tc-400: #7ab885;
+  --tc-500: #59a666;
+  --tc-600: #478552;
+  --tc-700: #396a41;
+  --tc-800: #2b5031;
+  --tc-900: #1d3521;
+  --tc-950: #0e1b10;
+  --color-primary-500-rgb: 89, 166, 102;
+
+  --sc-50: #f8f2f7;
+  --sc-100: #eddeeb;
+  --sc-200: #dfc3da;
+  --sc-300: #cda2c6;
+  --sc-400: #b87aad;
+  --sc-500: #a65999;
+  --sc-600: #85477a;
+  --sc-700: #6a3962;
+  --sc-800: #502b49;
+  --sc-900: #351d31;
+  --sc-950: #1b0e18;
+}
+
+/* Theme c-h144-s30 */
+:root[data-accent="c-h144-s30"] {
+  --tc-50: #f2f8f4;
+  --tc-100: #deede4;
+  --tc-200: #c3dfce;
+  --tc-300: #a2cdb3;
+  --tc-400: #7ab893;
+  --tc-500: #59a678;
+  --tc-600: #478560;
+  --tc-700: #396a4d;
+  --tc-800: #2b503a;
+  --tc-900: #1d3526;
+  --tc-950: #0e1b13;
+  --color-primary-500-rgb: 89, 166, 120;
+
+  --sc-50: #f8f2f5;
+  --sc-100: #eddee7;
+  --sc-200: #dfc3d4;
+  --sc-300: #cda2bc;
+  --sc-400: #b87a9f;
+  --sc-500: #a65987;
+  --sc-600: #85476c;
+  --sc-700: #6a3956;
+  --sc-800: #502b41;
+  --sc-900: #351d2b;
+  --sc-950: #1b0e16;
+}
+
+/* Theme c-h158-s30 */
+:root[data-accent="c-h158-s30"] {
+  --tc-50: #f2f8f6;
+  --tc-100: #deede8;
+  --tc-200: #c3dfd5;
+  --tc-300: #a2cdbd;
+  --tc-400: #7ab8a1;
+  --tc-500: #59a68a;
+  --tc-600: #47856e;
+  --tc-700: #396a58;
+  --tc-800: #2b5042;
+  --tc-900: #1d352c;
+  --tc-950: #0e1b16;
+  --color-primary-500-rgb: 89, 166, 138;
+
+  --sc-50: #f8f2f4;
+  --sc-100: #eddee3;
+  --sc-200: #dfc3cd;
+  --sc-300: #cda2b2;
+  --sc-400: #b87a91;
+  --sc-500: #a65975;
+  --sc-600: #85475e;
+  --sc-700: #6a394b;
+  --sc-800: #502b38;
+  --sc-900: #351d26;
+  --sc-950: #1b0e13;
+}
+
+/* Theme c-h173-s30 */
+:root[data-accent="c-h173-s30"] {
+  --tc-50: #f2f8f7;
+  --tc-100: #deedeb;
+  --tc-200: #c3dfdc;
+  --tc-300: #a2cdc8;
+  --tc-400: #7ab8b0;
+  --tc-500: #59a69d;
+  --tc-600: #47857d;
+  --tc-700: #396a64;
+  --tc-800: #2b504b;
+  --tc-900: #1d3532;
+  --tc-950: #0e1b19;
+  --color-primary-500-rgb: 89, 166, 157;
+
+  --sc-50: #f8f2f2;
+  --sc-100: #eddee0;
+  --sc-200: #dfc3c7;
+  --sc-300: #cda2a7;
+  --sc-400: #b87a82;
+  --sc-500: #a65962;
+  --sc-600: #85474f;
+  --sc-700: #6a393f;
+  --sc-800: #502b2f;
+  --sc-900: #351d1f;
+  --sc-950: #1b0e10;
+}
+
+/* Theme c-h187-s30 */
+:root[data-accent="c-h187-s30"] {
+  --tc-50: #f2f7f8;
+  --tc-100: #deebed;
+  --tc-200: #c3dcdf;
+  --tc-300: #a2c8cd;
+  --tc-400: #7ab0b8;
+  --tc-500: #599da6;
+  --tc-600: #477d85;
+  --tc-700: #39646a;
+  --tc-800: #2b4b50;
+  --tc-900: #1d3235;
+  --tc-950: #0e191b;
+  --color-primary-500-rgb: 89, 157, 166;
+
+  --sc-50: #f8f2f2;
+  --sc-100: #ede0de;
+  --sc-200: #dfc7c3;
+  --sc-300: #cda7a2;
+  --sc-400: #b8827a;
+  --sc-500: #a66259;
+  --sc-600: #854f47;
+  --sc-700: #6a3f39;
+  --sc-800: #502f2b;
+  --sc-900: #351f1d;
+  --sc-950: #1b100e;
+}
+
+/* Theme c-h202-s30 */
+:root[data-accent="c-h202-s30"] {
+  --tc-50: #f2f6f8;
+  --tc-100: #dee8ed;
+  --tc-200: #c3d5df;
+  --tc-300: #a2bdcd;
+  --tc-400: #7aa1b8;
+  --tc-500: #598aa6;
+  --tc-600: #476e85;
+  --tc-700: #39586a;
+  --tc-800: #2b4250;
+  --tc-900: #1d2c35;
+  --tc-950: #0e161b;
+  --color-primary-500-rgb: 89, 138, 166;
+
+  --sc-50: #f8f4f2;
+  --sc-100: #ede3de;
+  --sc-200: #dfcdc3;
+  --sc-300: #cdb2a2;
+  --sc-400: #b8917a;
+  --sc-500: #a67559;
+  --sc-600: #855e47;
+  --sc-700: #6a4b39;
+  --sc-800: #50382b;
+  --sc-900: #35261d;
+  --sc-950: #1b130e;
+}
+
+/* Theme c-h216-s30 */
+:root[data-accent="c-h216-s30"] {
+  --tc-50: #f2f4f8;
+  --tc-100: #dee4ed;
+  --tc-200: #c3cedf;
+  --tc-300: #a2b3cd;
+  --tc-400: #7a93b8;
+  --tc-500: #5978a6;
+  --tc-600: #476085;
+  --tc-700: #394d6a;
+  --tc-800: #2b3a50;
+  --tc-900: #1d2635;
+  --tc-950: #0e131b;
+  --color-primary-500-rgb: 89, 120, 166;
+
+  --sc-50: #f8f5f2;
+  --sc-100: #ede7de;
+  --sc-200: #dfd4c3;
+  --sc-300: #cdbca2;
+  --sc-400: #b89f7a;
+  --sc-500: #a68759;
+  --sc-600: #856c47;
+  --sc-700: #6a5639;
+  --sc-800: #50412b;
+  --sc-900: #352b1d;
+  --sc-950: #1b160e;
+}
+
+/* Theme c-h230-s30 */
+:root[data-accent="c-h230-s30"] {
+  --tc-50: #f2f3f8;
+  --tc-100: #dee0ed;
+  --tc-200: #c3c8df;
+  --tc-300: #a2a9cd;
+  --tc-400: #7a85b8;
+  --tc-500: #5966a6;
+  --tc-600: #475285;
+  --tc-700: #39416a;
+  --tc-800: #2b3150;
+  --tc-900: #1d2135;
+  --tc-950: #0e101b;
+  --color-primary-500-rgb: 89, 102, 166;
+
+  --sc-50: #f8f7f2;
+  --sc-100: #edebde;
+  --sc-200: #dfdac3;
+  --sc-300: #cdc6a2;
+  --sc-400: #b8ad7a;
+  --sc-500: #a69959;
+  --sc-600: #857a47;
+  --sc-700: #6a6239;
+  --sc-800: #50492b;
+  --sc-900: #35311d;
+  --sc-950: #1b180e;
+}
+
+/* Theme c-h245-s30 */
+:root[data-accent="c-h245-s30"] {
+  --tc-50: #f2f2f8;
+  --tc-100: #dfdeed;
+  --tc-200: #c6c3df;
+  --tc-300: #a6a2cd;
+  --tc-400: #7f7ab8;
+  --tc-500: #6059a6;
+  --tc-600: #4c4785;
+  --tc-700: #3d396a;
+  --tc-800: #2e2b50;
+  --tc-900: #1f1d35;
+  --tc-950: #0f0e1b;
+  --color-primary-500-rgb: 96, 89, 166;
+
+  --sc-50: #f7f8f2;
+  --sc-100: #ecedde;
+  --sc-200: #dddfc3;
+  --sc-300: #c9cda2;
+  --sc-400: #b3b87a;
+  --sc-500: #9fa659;
+  --sc-600: #808547;
+  --sc-700: #666a39;
+  --sc-800: #4d502b;
+  --sc-900: #33351d;
+  --sc-950: #1a1b0e;
+}
+
+/* Theme c-h259-s30 */
+:root[data-accent="c-h259-s30"] {
+  --tc-50: #f4f2f8;
+  --tc-100: #e3deed;
+  --tc-200: #ccc3df;
+  --tc-300: #b0a2cd;
+  --tc-400: #8e7ab8;
+  --tc-500: #7159a6;
+  --tc-600: #5b4785;
+  --tc-700: #49396a;
+  --tc-800: #362b50;
+  --tc-900: #241d35;
+  --tc-950: #120e1b;
+  --color-primary-500-rgb: 113, 89, 166;
+
+  --sc-50: #f6f8f2;
+  --sc-100: #e8edde;
+  --sc-200: #d6dfc3;
+  --sc-300: #bfcda2;
+  --sc-400: #a4b87a;
+  --sc-500: #8ea659;
+  --sc-600: #718547;
+  --sc-700: #5b6a39;
+  --sc-800: #44502b;
+  --sc-900: #2d351d;
+  --sc-950: #171b0e;
+}
+
+/* Theme c-h274-s30 */
+:root[data-accent="c-h274-s30"] {
+  --tc-50: #f5f2f8;
+  --tc-100: #e7deed;
+  --tc-200: #d3c3df;
+  --tc-300: #baa2cd;
+  --tc-400: #9d7ab8;
+  --tc-500: #8559a6;
+  --tc-600: #6a4785;
+  --tc-700: #55396a;
+  --tc-800: #402b50;
+  --tc-900: #2a1d35;
+  --tc-950: #150e1b;
+  --color-primary-500-rgb: 133, 89, 166;
+
+  --sc-50: #f4f8f2;
+  --sc-100: #e4edde;
+  --sc-200: #cfdfc3;
+  --sc-300: #b5cda2;
+  --sc-400: #95b87a;
+  --sc-500: #7aa659;
+  --sc-600: #628547;
+  --sc-700: #4e6a39;
+  --sc-800: #3b502b;
+  --sc-900: #27351d;
+  --sc-950: #141b0e;
+}
+
+/* Theme c-h288-s30 */
+:root[data-accent="c-h288-s30"] {
+  --tc-50: #f7f2f8;
+  --tc-100: #eadeed;
+  --tc-200: #d9c3df;
+  --tc-300: #c4a2cd;
+  --tc-400: #ab7ab8;
+  --tc-500: #9659a6;
+  --tc-600: #784785;
+  --tc-700: #60396a;
+  --tc-800: #482b50;
+  --tc-900: #301d35;
+  --tc-950: #180e1b;
+  --color-primary-500-rgb: 150, 89, 166;
+
+  --sc-50: #f3f8f2;
+  --sc-100: #e1edde;
+  --sc-200: #c9dfc3;
+  --sc-300: #abcda2;
+  --sc-400: #87b87a;
+  --sc-500: #69a659;
+  --sc-600: #548547;
+  --sc-700: #436a39;
+  --sc-800: #32502b;
+  --sc-900: #21351d;
+  --sc-950: #111b0e;
+}
+
+/* Theme c-h302-s30 */
+:root[data-accent="c-h302-s30"] {
+  --tc-50: #f8f2f8;
+  --tc-100: #eddeed;
+  --tc-200: #dfc3de;
+  --tc-300: #cda2cc;
+  --tc-400: #b87ab6;
+  --tc-500: #a659a3;
+  --tc-600: #854783;
+  --tc-700: #6a3968;
+  --tc-800: #502b4e;
+  --tc-900: #351d34;
+  --tc-950: #1b0e1a;
+  --color-primary-500-rgb: 166, 89, 163;
+
+  --sc-50: #f2f8f2;
+  --sc-100: #deedde;
+  --sc-200: #c3dfc4;
+  --sc-300: #a2cda4;
+  --sc-400: #7ab87c;
+  --sc-500: #59a65c;
+  --sc-600: #478549;
+  --sc-700: #396a3b;
+  --sc-800: #2b502c;
+  --sc-900: #1d351d;
+  --sc-950: #0e1b0f;
+}
+
+/* Theme c-h317-s30 */
+:root[data-accent="c-h317-s30"] {
+  --tc-50: #f8f2f6;
+  --tc-100: #eddee9;
+  --tc-200: #dfc3d7;
+  --tc-300: #cda2c1;
+  --tc-400: #b87aa6;
+  --tc-500: #a65990;
+  --tc-600: #854773;
+  --tc-700: #6a395c;
+  --tc-800: #502b45;
+  --tc-900: #351d2e;
+  --tc-950: #1b0e17;
+  --color-primary-500-rgb: 166, 89, 144;
+
+  --sc-50: #f2f8f3;
+  --sc-100: #deede2;
+  --sc-200: #c3dfcb;
+  --sc-300: #a2cdae;
+  --sc-400: #7ab88c;
+  --sc-500: #59a66f;
+  --sc-600: #478559;
+  --sc-700: #396a47;
+  --sc-800: #2b5035;
+  --sc-900: #1d3523;
+  --sc-950: #0e1b12;
+}
+
+/* Theme c-h331-s30 */
+:root[data-accent="c-h331-s30"] {
+  --tc-50: #f8f2f5;
+  --tc-100: #eddee5;
+  --tc-200: #dfc3d1;
+  --tc-300: #cda2b7;
+  --tc-400: #b87a98;
+  --tc-500: #a6597e;
+  --tc-600: #854765;
+  --tc-700: #6a3951;
+  --tc-800: #502b3d;
+  --tc-900: #351d28;
+  --tc-950: #1b0e14;
+  --color-primary-500-rgb: 166, 89, 126;
+
+  --sc-50: #f2f8f5;
+  --sc-100: #deede6;
+  --sc-200: #c3dfd2;
+  --sc-300: #a2cdb8;
+  --sc-400: #7ab89a;
+  --sc-500: #59a681;
+  --sc-600: #478567;
+  --sc-700: #396a52;
+  --sc-800: #2b503e;
+  --sc-900: #1d3529;
+  --sc-950: #0e1b15;
+}
+
+/* Theme c-h346-s30 */
+:root[data-accent="c-h346-s30"] {
+  --tc-50: #f8f2f3;
+  --tc-100: #eddee1;
+  --tc-200: #dfc3ca;
+  --tc-300: #cda2ac;
+  --tc-400: #b87a89;
+  --tc-500: #a6596b;
+  --tc-600: #854756;
+  --tc-700: #6a3945;
+  --tc-800: #502b33;
+  --tc-900: #351d22;
+  --tc-950: #1b0e11;
+  --color-primary-500-rgb: 166, 89, 107;
+
+  --sc-50: #f2f8f6;
+  --sc-100: #deedea;
+  --sc-200: #c3dfd8;
+  --sc-300: #a2cdc3;
+  --sc-400: #7ab8a9;
+  --sc-500: #59a694;
+  --sc-600: #478576;
+  --sc-700: #396a5f;
+  --sc-800: #2b5047;
+  --sc-900: #1d352f;
+  --sc-950: #0e1b18;
+}
+
+@layer base {
+  body {
+    @apply bg-gray-50 dark:bg-[#0A0A0B] text-slate-900 dark:text-white transition-colors duration-500 overflow-x-hidden;
+  }
+  /* Hide scrollbar for clean UI */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent dark:bg-[#0A0A0B];
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-primary-400 dark:bg-primary-500 opacity-50 rounded-full;
+  }
+}
+
+@layer utilities {
+  .text-metallic {
+    background: linear-gradient(to right, var(--color-primary-400), var(--color-secondary-400)); /* metallic replace */
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .dark .text-metallic {
+    background: linear-gradient(to right, var(--color-primary-400), var(--color-secondary-400)); /* metallic replace */
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    /* stroke removed */
+    /* drop-shadow removed */
+  }
+  .glow-card {
+    position: relative;
+  }
+  .glow-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(800px circle at var(--mouse-x, -1000px) var(--mouse-y, -1000px), rgba(var(--color-primary-500-rgb), 0.1), transparent 40%);
+    z-index: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    opacity: 0;
+    border-radius: inherit;
+  }
+  .dark .glow-card::before {
+    background: radial-gradient(800px circle at var(--mouse-x, -1000px) var(--mouse-y, -1000px), rgba(var(--color-primary-500-rgb), 0.08), transparent 40%);
+  }
+  .glow-card::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    background: radial-gradient(400px circle at var(--mouse-x, -1000px) var(--mouse-y, -1000px), rgba(var(--color-primary-500-rgb), 0.5), transparent 40%);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    padding: 1px;
+    z-index: 1;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    opacity: 0;
+  }
+  .dark .glow-card::after {
+    background: radial-gradient(400px circle at var(--mouse-x, -1000px) var(--mouse-y, -1000px), rgba(var(--color-primary-500-rgb), 0.8), transparent 40%);
+  }
+  .glow-card:hover::before,
+  .glow-card:hover::after {
+    opacity: 1;
+  }
+}
